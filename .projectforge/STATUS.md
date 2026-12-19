@@ -92,3 +92,8 @@ Main branch. Follow the last checkpoint below, then the next planned row. Releas
 - M14 -> in_progress; evidence=none; commit=pending
 - M14 -> implemented; evidence=none; commit=pending
 - M14 -> validated; evidence=cargo test --locked --offline -q --test cli && cargo build --release --offline --locked -q; commit=pending
+- M14 -> committed; evidence=none; commit=cc27e2a3749c51ba287fb2efd300a71ffa8c1c4b
+- M14 -> verified; evidence=cargo test --locked --offline -q --test cli && cargo build --release --offline --locked -q passed, HEAD and linked author checked; commit=cc27e2a3749c51ba287fb2efd300a71ffa8c1c4b
+- M15 -> in_progress; evidence=none; commit=pending
+- M15 -> implemented; evidence=none; commit=pending
+- M15 -> validated; evidence=cargo test --release --test oracle and release example oracle at both pinned scales, exact set and rg checks; commit=pending

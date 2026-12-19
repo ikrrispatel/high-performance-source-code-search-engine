@@ -1,6 +1,7 @@
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::store::Snapshot;
     use std::fs;
     #[test]
     fn changes() -> Result<()> {
@@ -32,7 +33,7 @@ mod tests {
 use crate::{
     index::build,
     scan::{Source, digest, scan},
-    store::{Manifest, Snapshot, Store},
+    store::{Manifest, Store},
 };
 use anyhow::{Context, Result, ensure};
 use serde::Serialize;

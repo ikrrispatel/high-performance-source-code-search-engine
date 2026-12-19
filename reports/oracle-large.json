@@ -1,0 +1,209 @@
+[
+  {
+    "candidates": 7970,
+    "fn": 0,
+    "fp": 0,
+    "insensitive": false,
+    "q": "return",
+    "rg": true,
+    "total": 7961
+  },
+  {
+    "candidates": 13,
+    "fn": 0,
+    "fp": 0,
+    "insensitive": false,
+    "q": "SearcherBuilder",
+    "rg": true,
+    "total": 9
+  },
+  {
+    "candidates": 1,
+    "fn": 0,
+    "fp": 0,
+    "insensitive": false,
+    "q": "東京",
+    "rg": true,
+    "total": 1
+  },
+  {
+    "candidates": 0,
+    "fn": 0,
+    "fp": 0,
+    "insensitive": false,
+    "q": "zz__absent_84",
+    "rg": true,
+    "total": 0
+  },
+  {
+    "candidates": 11364,
+    "fn": 0,
+    "fp": 0,
+    "insensitive": false,
+    "q": "fn",
+    "rg": true,
+    "total": 1327
+  },
+  {
+    "candidates": 16,
+    "fn": 0,
+    "fp": 0,
+    "insensitive": false,
+    "q": "RegexSet",
+    "rg": true,
+    "total": 16
+  },
+  {
+    "candidates": 163,
+    "fn": 0,
+    "fp": 0,
+    "insensitive": false,
+    "q": "aaa",
+    "rg": true,
+    "total": 163
+  },
+  {
+    "candidates": 111,
+    "fn": 0,
+    "fp": 0,
+    "insensitive": false,
+    "q": "TestSuite",
+    "rg": true,
+    "total": 100
+  },
+  {
+    "candidates": 11,
+    "fn": 0,
+    "fp": 0,
+    "insensitive": false,
+    "q": "ReactiveEffect",
+    "rg": true,
+    "total": 9
+  },
+  {
+    "candidates": 11364,
+    "fn": 0,
+    "fp": 0,
+    "insensitive": false,
+    "q": "δ",
+    "rg": true,
+    "total": 26
+  },
+  {
+    "candidates": 125,
+    "fn": 0,
+    "fp": 0,
+    "insensitive": false,
+    "q": "\"pub struct\"",
+    "rg": false,
+    "total": 104
+  },
+  {
+    "candidates": 11364,
+    "fn": 0,
+    "fp": 0,
+    "insensitive": false,
+    "q": "/fn\\s+[a-z_]+/",
+    "rg": false,
+    "total": 622
+  },
+  {
+    "candidates": 4411,
+    "fn": 0,
+    "fp": 0,
+    "insensitive": false,
+    "q": "/(?:class|struct)\\s+Test/",
+    "rg": false,
+    "total": 619
+  },
+  {
+    "candidates": 11364,
+    "fn": 0,
+    "fp": 0,
+    "insensitive": false,
+    "q": "/a[bc]?/",
+    "rg": false,
+    "total": 11307
+  },
+  {
+    "candidates": 1271,
+    "fn": 0,
+    "fp": 0,
+    "insensitive": false,
+    "q": "/foo.*bar/",
+    "rg": false,
+    "total": 698
+  },
+  {
+    "candidates": 11364,
+    "fn": 0,
+    "fp": 0,
+    "insensitive": false,
+    "q": "/^(foo)?$/",
+    "rg": false,
+    "total": 28
+  },
+  {
+    "candidates": 11364,
+    "fn": 0,
+    "fp": 0,
+    "insensitive": false,
+    "q": "/\\d+\\.\\d+/",
+    "rg": false,
+    "total": 4019
+  },
+  {
+    "candidates": 5484,
+    "fn": 0,
+    "fp": 0,
+    "insensitive": false,
+    "q": "lang:rust AND impl",
+    "rg": false,
+    "total": 226
+  },
+  {
+    "candidates": 11364,
+    "fn": 0,
+    "fp": 0,
+    "insensitive": false,
+    "q": "repo:go AND NOT import",
+    "rg": false,
+    "total": 1089
+  },
+  {
+    "candidates": 7172,
+    "fn": 0,
+    "fp": 0,
+    "insensitive": false,
+    "q": "(struct OR class) AND NOT TODO",
+    "rg": false,
+    "total": 6219
+  },
+  {
+    "candidates": 332,
+    "fn": 0,
+    "fp": 0,
+    "insensitive": false,
+    "q": "path:regex AND term:pub",
+    "rg": false,
+    "total": 184
+  },
+  {
+    "candidates": 11364,
+    "fn": 0,
+    "fp": 0,
+    "insensitive": false,
+    "q": "symbol:SearcherBuilder",
+    "rg": false,
+    "total": 1
+  },
+  {
+    "candidates": 11364,
+    "fn": 0,
+    "fp": 0,
+    "insensitive": true,
+    "q": "regexp",
+    "rg": false,
+    "total": 281
+  }
+]
