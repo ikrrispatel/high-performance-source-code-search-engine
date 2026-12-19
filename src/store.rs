@@ -1,53 +1,3 @@
-#[cfg(test)]
-mod tests {
-    use super::*;
-    #[test]
-    fn damaged_ranges() -> Result<()> {
-        let t = tempfile::tempdir()?;
-        let db = Store::open(t.path())?;
-        let mut s = crate::index::build(
-            vec![crate::scan::Source::new("x.rs".into(), "fn x(){}".into())],
-            1,
-        )?;
-        s.docs[0].symbols[0].start = usize::MAX;
-        let mut m = Manifest::new("root".into());
-        m.segments.push(db.write(&s)?);
-        m.live.insert("x.rs".into(), 0);
-        db.publish(&m)?;
-        assert!(db.read().is_err());
-        Ok(())
-    }
-    #[test]
-    fn recovery() -> Result<()> {
-        let t = tempfile::tempdir()?;
-        let db = Store::open(t.path())?;
-        let s = crate::index::build(vec![crate::scan::Source::new("a".into(), "foo".into())], 1)?;
-        let key = db.write(&s)?;
-        assert!(db.read().is_err());
-        let mut m = Manifest::new("root".into());
-        m.segments.push(key.clone());
-        m.live.insert("a".into(), 0);
-        db.publish(&m)?;
-        db.read()?.verify()?;
-        std::fs::write(t.path().join("partial"), "incomplete")?;
-        assert_eq!(db.read()?.manifest.live.len(), 1);
-        m.version = 77;
-        assert!(db.publish(&m).is_err());
-        let incompatible = serde_json::to_vec(&m)?;
-        db.atomic(
-            "CURRENT",
-            &[digest(&incompatible).into_bytes(), incompatible].concat(),
-        )?;
-        assert!(db.read().is_err());
-        m.version = FORMAT;
-        db.publish(&m)?;
-        std::fs::write(t.path().join(format!("{key}.seg")), b"bad")?;
-        assert!(db.read().is_err());
-        std::fs::write(t.path().join("CURRENT"), b"broken")?;
-        assert!(db.read().is_err());
-        Ok(())
-    }
-}
 use crate::{index::Segment, posting::decode, scan::digest};
 use anyhow::{Context, Result, ensure};
 use serde::{Deserialize, Serialize};
@@ -285,5 +235,56 @@ impl Store {
             segments,
             avg_len: (total as f64 / live.max(1) as f64).max(1.),
         })
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn damaged_ranges() -> Result<()> {
+        let t = tempfile::tempdir()?;
+        let db = Store::open(t.path())?;
+        let mut s = crate::index::build(
+            vec![crate::scan::Source::new("x.rs".into(), "fn x(){}".into())],
+            1,
+        )?;
+        s.docs[0].symbols[0].start = usize::MAX;
+        let mut m = Manifest::new("root".into());
+        m.segments.push(db.write(&s)?);
+        m.live.insert("x.rs".into(), 0);
+        db.publish(&m)?;
+        assert!(db.read().is_err());
+        Ok(())
+    }
+    #[test]
+    fn recovery() -> Result<()> {
+        let t = tempfile::tempdir()?;
+        let db = Store::open(t.path())?;
+        let s = crate::index::build(vec![crate::scan::Source::new("a".into(), "foo".into())], 1)?;
+        let key = db.write(&s)?;
+        assert!(db.read().is_err());
+        let mut m = Manifest::new("root".into());
+        m.segments.push(key.clone());
+        m.live.insert("a".into(), 0);
+        db.publish(&m)?;
+        db.read()?.verify()?;
+        std::fs::write(t.path().join("partial"), "incomplete")?;
+        assert_eq!(db.read()?.manifest.live.len(), 1);
+        m.version = 77;
+        assert!(db.publish(&m).is_err());
+        let incompatible = serde_json::to_vec(&m)?;
+        db.atomic(
+            "CURRENT",
+            &[digest(&incompatible).into_bytes(), incompatible].concat(),
+        )?;
+        assert!(db.read().is_err());
+        m.version = FORMAT;
+        db.publish(&m)?;
+        std::fs::write(t.path().join(format!("{key}.seg")), b"bad")?;
+        assert!(db.read().is_err());
+        std::fs::write(t.path().join("CURRENT"), b"broken")?;
+        assert!(db.read().is_err());
+        Ok(())
     }
 }

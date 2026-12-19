@@ -1,62 +1,3 @@
-#[cfg(test)]
-mod tests {
-    use super::*;
-    #[test]
-    fn labeled() -> Result<()> {
-        for (lang, code, labels) in [
-            (
-                "rust",
-                "/// demo\nstruct Row; fn find(){} use std::io;",
-                vec![
-                    ("struct", "Row"),
-                    ("function", "find"),
-                    ("import", "std::io"),
-                ],
-            ),
-            (
-                "go",
-                "package p\nimport \"fmt\"\ntype X interface{}\nfunc (x S) Get() {}\n",
-                vec![("import", "fmt"), ("interface", "X"), ("method", "Get")],
-            ),
-            (
-                "java",
-                "import a.B; class Box { void run() {} } interface I {}",
-                vec![
-                    ("import", "a.B"),
-                    ("class", "Box"),
-                    ("method", "run"),
-                    ("interface", "I"),
-                ],
-            ),
-            (
-                "python",
-                "import os\nclass C:\n def ask(self): pass\ndef read(): pass",
-                vec![
-                    ("import", "os"),
-                    ("class", "C"),
-                    ("method", "ask"),
-                    ("function", "read"),
-                ],
-            ),
-        ] {
-            let syms = extract(lang, code)?;
-            assert_eq!(
-                syms.iter()
-                    .map(|s| (s.kind.as_str(), s.name.as_str()))
-                    .collect::<Vec<_>>(),
-                labels
-            );
-            for s in &syms {
-                assert!(code[s.start..s.end].contains(&s.name));
-            }
-            if lang == "rust" {
-                assert_eq!(syms[0].doc.as_deref(), Some("/// demo"))
-            }
-        }
-        extract("rust", "fn incomplete(")?;
-        Ok(())
-    }
-}
 use anyhow::{Context, Result, ensure};
 use serde::{Deserialize, Serialize};
 use tree_sitter::{Node, Parser};
@@ -157,4 +98,64 @@ fn classify<'a>(n: Node<'a>, lang: &str) -> Option<(&'static str, Node<'a>)> {
         _ => return None,
     };
     Some((kind, n.child_by_field_name("name")?))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn labeled() -> Result<()> {
+        for (lang, code, labels) in [
+            (
+                "rust",
+                "/// demo\nstruct Row; fn find(){} use std::io;",
+                vec![
+                    ("struct", "Row"),
+                    ("function", "find"),
+                    ("import", "std::io"),
+                ],
+            ),
+            (
+                "go",
+                "package p\nimport \"fmt\"\ntype X interface{}\nfunc (x S) Get() {}\n",
+                vec![("import", "fmt"), ("interface", "X"), ("method", "Get")],
+            ),
+            (
+                "java",
+                "import a.B; class Box { void run() {} } interface I {}",
+                vec![
+                    ("import", "a.B"),
+                    ("class", "Box"),
+                    ("method", "run"),
+                    ("interface", "I"),
+                ],
+            ),
+            (
+                "python",
+                "import os\nclass C:\n def ask(self): pass\ndef read(): pass",
+                vec![
+                    ("import", "os"),
+                    ("class", "C"),
+                    ("method", "ask"),
+                    ("function", "read"),
+                ],
+            ),
+        ] {
+            let syms = extract(lang, code)?;
+            assert_eq!(
+                syms.iter()
+                    .map(|s| (s.kind.as_str(), s.name.as_str()))
+                    .collect::<Vec<_>>(),
+                labels
+            );
+            for s in &syms {
+                assert!(code[s.start..s.end].contains(&s.name));
+            }
+            if lang == "rust" {
+                assert_eq!(syms[0].doc.as_deref(), Some("/// demo"))
+            }
+        }
+        extract("rust", "fn incomplete(")?;
+        Ok(())
+    }
 }

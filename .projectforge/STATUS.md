@@ -125,3 +125,8 @@ A native toolchain was missing at preflight. For this workspace only, start at t
 M01–M16B completed on main. Additional M15A and M16B safety milestones were planned before their changes in response to independent review. No shared commits. No external repository or profile changes. After optimization, check CI, reproduction, review remediation and release evidence. Publication is conditional on the full gate including human review specified by the rank-14 entry.
 - M17 -> implemented; evidence=none; commit=pending
 - M17 -> validated; evidence=Release oracle on both scales, 46 exact sets and 20 rg checks, 128 generated cases and paired measure.py results; commit=pending
+- M17 -> committed; evidence=none; commit=4739ca23e4366a60eaf94b949746992f648aa08f
+- M17 -> verified; evidence=Release oracle on both scales, 46 exact sets and 20 rg checks, 128 generated cases and paired measure.py results passed, HEAD and linked author checked; commit=4739ca23e4366a60eaf94b949746992f648aa08f
+- M18 -> in_progress; evidence=none; commit=pending
+- M18 -> implemented; evidence=none; commit=pending
+- M18 -> validated; evidence=make test, Ruff, YAML load, LLVM coverage, history and tree Gitleaks, cargo audit, Trivy, Semgrep three rules, license metadata validated; commit=pending

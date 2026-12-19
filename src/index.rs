@@ -1,30 +1,3 @@
-#[cfg(test)]
-mod tests {
-    use super::*;
-    #[test]
-    fn deterministic() -> Result<()> {
-        let run = |t| {
-            build(
-                vec![
-                    Source::new("a".into(), "aaaa aaaa πλ".into()),
-                    Source::new("z".into(), "aaaa".into()),
-                ],
-                t,
-            )
-        };
-        let s = run(1)?;
-        assert_eq!(s, run(4)?);
-        assert_eq!(s.grams[&grams(b"aaa").next().unwrap()].df, 2);
-        assert_eq!(
-            crate::posting::decode(&s.terms["aaaa"].bytes, true)?,
-            (vec![0, 1], vec![2, 1])
-        );
-        assert_eq!(s.terms["πλ"].df, 1);
-        assert_eq!(grams(b"ab").count(), 0);
-        assert!(run(0).is_err());
-        Ok(())
-    }
-}
 use crate::{
     posting::List,
     scan::{MAX_BYTES, MAX_FILE, Source},
@@ -129,4 +102,32 @@ pub fn build(mut sources: Vec<Source>, threads: usize) -> Result<Segment> {
         .map(|(s, v)| (s, List::from_sorted(&v, true)))
         .collect();
     Ok(Segment { docs, grams, terms })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn deterministic() -> Result<()> {
+        let run = |t| {
+            build(
+                vec![
+                    Source::new("a".into(), "aaaa aaaa πλ".into()),
+                    Source::new("z".into(), "aaaa".into()),
+                ],
+                t,
+            )
+        };
+        let s = run(1)?;
+        assert_eq!(s, run(4)?);
+        assert_eq!(s.grams[&grams(b"aaa").next().unwrap()].df, 2);
+        assert_eq!(
+            crate::posting::decode(&s.terms["aaaa"].bytes, true)?,
+            (vec![0, 1], vec![2, 1])
+        );
+        assert_eq!(s.terms["πλ"].df, 1);
+        assert_eq!(grams(b"ab").count(), 0);
+        assert!(run(0).is_err());
+        Ok(())
+    }
 }

@@ -1,34 +1,3 @@
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use crate::{index::build, query::parse, scan::Source};
-    #[test]
-    fn conditions() -> Result<()> {
-        let seg = build(
-            ["abcxxxbcdy", "abcd", "東京 Δ", ""]
-                .into_iter()
-                .enumerate()
-                .map(|(i, t)| Source::new(format!("r/{i}"), t.into()))
-                .collect(),
-            2,
-        )?;
-        for (q, expect) in [
-            ("abcd", vec![1]),
-            ("NOT abcd", vec![0, 2, 3]),
-            ("東京 OR x", vec![0, 2]),
-            ("term:abcd AND repo:r", vec![1]),
-            ("/abc.*y/", vec![0]),
-            ("/(z|Δ)/", vec![2]),
-            ("path:1 OR path:2 AND lang:text", vec![1, 2]),
-        ] {
-            let e = parse(q, false)?;
-            let (ids, _) = retrieve(&seg, &[true; 4], &e, &|| Ok(()))?;
-            assert_eq!(ids.iter().map(|v| v.0).collect::<Vec<_>>(), expect, "{q}");
-        }
-        assert!(verify(&seg.docs[2], &parse("δ", true)?).is_some());
-        Ok(())
-    }
-}
 use crate::{
     index::{Doc, Segment, grams, tokens},
     posting::{decode, intersect, union},
@@ -144,4 +113,36 @@ pub fn retrieve(seg: &Segment, active: &[bool], e: &Expr, check: &Check) -> Resu
         }
     }
     Ok((found, candidates))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::{index::build, query::parse, scan::Source};
+    #[test]
+    fn conditions() -> Result<()> {
+        let seg = build(
+            ["abcxxxbcdy", "abcd", "東京 Δ", ""]
+                .into_iter()
+                .enumerate()
+                .map(|(i, t)| Source::new(format!("r/{i}"), t.into()))
+                .collect(),
+            2,
+        )?;
+        for (q, expect) in [
+            ("abcd", vec![1]),
+            ("NOT abcd", vec![0, 2, 3]),
+            ("東京 OR x", vec![0, 2]),
+            ("term:abcd AND repo:r", vec![1]),
+            ("/abc.*y/", vec![0]),
+            ("/(z|Δ)/", vec![2]),
+            ("path:1 OR path:2 AND lang:text", vec![1, 2]),
+        ] {
+            let e = parse(q, false)?;
+            let (ids, _) = retrieve(&seg, &[true; 4], &e, &|| Ok(()))?;
+            assert_eq!(ids.iter().map(|v| v.0).collect::<Vec<_>>(), expect, "{q}");
+        }
+        assert!(verify(&seg.docs[2], &parse("δ", true)?).is_some());
+        Ok(())
+    }
 }

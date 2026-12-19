@@ -1,22 +1,3 @@
-#[cfg(test)]
-mod tests {
-    use super::*;
-    #[test]
-    fn grammar() -> Result<()> {
-        assert!(matches!(parse("a OR b AND NOT c", false)?, Expr::Or(_, _)));
-        assert!(matches!(parse("/(abc)?xyz.*/",false)?,Expr::Pattern(_,s) if s==b"xyz"));
-        for p in ["/a|abc/", "/a*/", "/(?i)Foo/", "/a{0,5}/"] {
-            assert!(matches!(parse(p,false)?,Expr::Pattern(_,s) if s.len()<3));
-        }
-        for bad in [
-            "", "a b", "(a", "NOT", "\"\"", "//", "/[/", "path:", "lang:x:y", "/x/i", "x OR",
-            "bad:key",
-        ] {
-            assert!(parse(bad, false).is_err(), "{bad}")
-        }
-        Ok(())
-    }
-}
 use anyhow::{Context, Result, bail, ensure};
 use regex::{Regex, RegexBuilder};
 use regex_syntax::hir::{Hir, HirKind};
@@ -162,4 +143,24 @@ fn expression(ts: &mut Vec<&str>, icase: bool, min: u8) -> Result<Expr> {
         };
     }
     Ok(left)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn grammar() -> Result<()> {
+        assert!(matches!(parse("a OR b AND NOT c", false)?, Expr::Or(_, _)));
+        assert!(matches!(parse("/(abc)?xyz.*/",false)?,Expr::Pattern(_,s) if s==b"xyz"));
+        for p in ["/a|abc/", "/a*/", "/(?i)Foo/", "/a{0,5}/"] {
+            assert!(matches!(parse(p,false)?,Expr::Pattern(_,s) if s.len()<3));
+        }
+        for bad in [
+            "", "a b", "(a", "NOT", "\"\"", "//", "/[/", "path:", "lang:x:y", "/x/i", "x OR",
+            "bad:key",
+        ] {
+            assert!(parse(bad, false).is_err(), "{bad}")
+        }
+        Ok(())
+    }
 }

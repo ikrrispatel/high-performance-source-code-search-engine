@@ -1,0 +1,25 @@
+rules:
+  - id: source-must-not-execute
+    languages: [rust]
+    severity: ERROR
+    message: Keep source handling isolated from subprocess execution.
+    paths:
+      include: [src/]
+    pattern-either:
+      - pattern: std::process::Command::new(...)
+      - pattern: Command::new(...)
+  - id: avoid-raw-memory-loads
+    languages: [rust]
+    severity: ERROR
+    message: Decode checked byte slices into owned values.
+    pattern-either:
+      - pattern: std::mem::transmute(...)
+      - pattern: std::slice::from_raw_parts(...)
+  - id: python-no-eval
+    languages: [python]
+    severity: ERROR
+    message: Never execute corpus data.
+    pattern-either:
+      - pattern: eval(...)
+      - pattern: exec(...)
+      - pattern: subprocess.$F(..., shell=True, ...)

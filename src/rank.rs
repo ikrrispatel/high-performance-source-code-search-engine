@@ -1,44 +1,3 @@
-#[cfg(test)]
-mod tests {
-    use super::*;
-    #[test]
-    fn order() -> Result<()> {
-        use crate::update::refresh;
-        let t = tempfile::tempdir()?;
-        let r = t.path().join("r");
-        let db = t.path().join("db");
-        std::fs::create_dir(&r)?;
-        for (n, s) in [
-            ("a.rs", "demo();"),
-            ("b.rs", "demo();"),
-            ("c.rs", "fn demo(){}"),
-        ] {
-            std::fs::write(r.join(n), s)?;
-        }
-        refresh(&r, &db, 1, &[], false)?;
-        let snap = Snapshot::load(&db)?;
-        let opts = Options::default();
-        let res = run(&snap, "demo", &opts, &|| Ok(()))?;
-        assert_eq!(res.total, 3);
-        assert_eq!(res.hits[0].path, "c.rs");
-        assert_eq!(
-            run(
-                &snap,
-                "demo",
-                &Options {
-                    offset: 1,
-                    limit: 1,
-                    ..opts
-                },
-                &|| Ok(())
-            )?
-            .hits[0]
-                .path,
-            "a.rs"
-        );
-        Ok(())
-    }
-}
 use crate::{
     index::tokens,
     posting::decode,
@@ -206,4 +165,46 @@ pub fn run(
         elapsed_us: start.elapsed().as_micros(),
         hits,
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn order() -> Result<()> {
+        use crate::update::refresh;
+        let t = tempfile::tempdir()?;
+        let r = t.path().join("r");
+        let db = t.path().join("db");
+        std::fs::create_dir(&r)?;
+        for (n, s) in [
+            ("a.rs", "demo();"),
+            ("b.rs", "demo();"),
+            ("c.rs", "fn demo(){}"),
+        ] {
+            std::fs::write(r.join(n), s)?;
+        }
+        refresh(&r, &db, 1, &[], false)?;
+        let snap = Snapshot::load(&db)?;
+        let opts = Options::default();
+        let res = run(&snap, "demo", &opts, &|| Ok(()))?;
+        assert_eq!(res.total, 3);
+        assert_eq!(res.hits[0].path, "c.rs");
+        assert_eq!(
+            run(
+                &snap,
+                "demo",
+                &Options {
+                    offset: 1,
+                    limit: 1,
+                    ..opts
+                },
+                &|| Ok(())
+            )?
+            .hits[0]
+                .path,
+            "a.rs"
+        );
+        Ok(())
+    }
 }

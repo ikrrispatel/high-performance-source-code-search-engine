@@ -1,0 +1,42 @@
+name: Search checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  validation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      CARGO_TARGET_DIR: ${{ github.workspace }}/../siftline-build
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install Rust
+        run: |
+          rustup toolchain install 1.100.1 --profile minimal --component rustfmt,clippy
+          rustup default 1.100.1
+      - name: Build, lint, test and search Rust sources
+        run: |
+          cargo build --locked --release
+          make test
+      - name: RustSec
+        run: |
+          cargo install cargo-audit --version 0.23.0 --locked
+          cargo audit
+      - name: History, dependency and configuration scans
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -fsSL https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz -o secrets.tar.gz
+          echo '551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  secrets.tar.gz' | sha256sum -c -
+          tar xzf secrets.tar.gz gitleaks
+          curl -fsSL https://github.com/aquasecurity/trivy/releases/download/v0.77.0/trivy_0.77.0_Linux-64bit.tar.gz -o scan.tar.gz
+          echo 'c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6  scan.tar.gz' | sha256sum -c -
+          tar xzf scan.tar.gz trivy
+          cd "$GITHUB_WORKSPACE"
+          "$RUNNER_TEMP/gitleaks" git --redact --exit-code 1 .
+          "$RUNNER_TEMP/trivy" fs --scanners vuln,secret,misconfig --exit-code 1 .
+      - name: Source handling rules
+        run: |
+          pipx run --spec semgrep==1.189.0 semgrep scan --metrics off --config semgrep.yml --error .

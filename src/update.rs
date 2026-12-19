@@ -1,35 +1,3 @@
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use crate::store::Snapshot;
-    use std::fs;
-    #[test]
-    fn changes() -> Result<()> {
-        let t = tempfile::tempdir()?;
-        let r = t.path().join("src");
-        fs::create_dir(&r)?;
-        let db = t.path().join("idx");
-        let run = || refresh(&r, &db, 2, &[], false);
-        fs::write(r.join("a"), "old")?;
-        fs::write(r.join("b"), "keep")?;
-        assert_eq!(run()?.indexed, 2);
-        let old = Snapshot::load(&db)?;
-        assert_eq!(run()?.indexed, 0);
-        fs::write(r.join("a"), "new")?;
-        assert_eq!(run()?.indexed, 1);
-        fs::rename(r.join("b"), r.join("c"))?;
-        assert_eq!(run()?.deleted, 1);
-        fs::remove_file(r.join("a"))?;
-        run()?;
-        compact(&db, 2)?;
-        let new = Snapshot::load(&db)?;
-        assert_eq!(new.segments.len(), 1);
-        assert_eq!(new.segments[0].docs[0].src.path, "c");
-        assert_eq!(old.segments[0].docs[0].src.text, "old");
-        assert!(refresh(&r, &r.join("bad"), 1, &[], false).is_err());
-        Ok(())
-    }
-}
 use crate::{
     index::build,
     scan::{Source, digest, scan},
@@ -192,4 +160,37 @@ pub fn compact(dir: &Path, threads: usize) -> Result<Change> {
         }
     }
     finish(&db, m, sources, threads, 0, 0)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::store::Snapshot;
+    use std::fs;
+    #[test]
+    fn changes() -> Result<()> {
+        let t = tempfile::tempdir()?;
+        let r = t.path().join("src");
+        fs::create_dir(&r)?;
+        let db = t.path().join("idx");
+        let run = || refresh(&r, &db, 2, &[], false);
+        fs::write(r.join("a"), "old")?;
+        fs::write(r.join("b"), "keep")?;
+        assert_eq!(run()?.indexed, 2);
+        let old = Snapshot::load(&db)?;
+        assert_eq!(run()?.indexed, 0);
+        fs::write(r.join("a"), "new")?;
+        assert_eq!(run()?.indexed, 1);
+        fs::rename(r.join("b"), r.join("c"))?;
+        assert_eq!(run()?.deleted, 1);
+        fs::remove_file(r.join("a"))?;
+        run()?;
+        compact(&db, 2)?;
+        let new = Snapshot::load(&db)?;
+        assert_eq!(new.segments.len(), 1);
+        assert_eq!(new.segments[0].docs[0].src.path, "c");
+        assert_eq!(old.segments[0].docs[0].src.text, "old");
+        assert!(refresh(&r, &r.join("bad"), 1, &[], false).is_err());
+        Ok(())
+    }
 }

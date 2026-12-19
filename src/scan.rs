@@ -1,34 +1,3 @@
-#[cfg(test)]
-mod tests {
-    use super::*;
-    #[test]
-    fn inputs() -> Result<()> {
-        use std::os::unix::fs::symlink;
-        let t = tempfile::tempdir()?;
-        let r = t.path();
-        for (n, data) in [
-            (".gitignore", "*.tmp\n".as_bytes()),
-            ("ok.rs", b"hi"),
-            ("zero", b""),
-            ("bad", b"\xff"),
-            ("bin", b"\0"),
-            ("x.tmp", b"x"),
-            ("exclude", b"x"),
-        ] {
-            std::fs::write(r.join(n), data)?;
-        }
-        std::fs::write(r.join("big"), vec![0; MAX_FILE + 1])?;
-        symlink("/etc", r.join("outside"))?;
-        let a = scan(r, &["exclude".into()])?;
-        assert_eq!(a.files.len(), 2);
-        assert_eq!(a.files[0].path, "ok.rs");
-        std::fs::write(r.join("ok.rs"), "new")?;
-        let b = scan(r, &["exclude".into()])?;
-        assert_eq!(a.files[0].id, b.files[0].id);
-        assert_ne!(a.files[0].hash, b.files[0].hash);
-        Ok(())
-    }
-}
 use anyhow::{Result, ensure};
 use cap_std::{ambient_authority, fs::Dir};
 use ignore::gitignore::{Gitignore, GitignoreBuilder};
@@ -181,6 +150,38 @@ impl Inventory {
             }
         }
         stack.pop();
+        Ok(())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn inputs() -> Result<()> {
+        use std::os::unix::fs::symlink;
+        let t = tempfile::tempdir()?;
+        let r = t.path();
+        for (n, data) in [
+            (".gitignore", "*.tmp\n".as_bytes()),
+            ("ok.rs", b"hi"),
+            ("zero", b""),
+            ("bad", b"\xff"),
+            ("bin", b"\0"),
+            ("x.tmp", b"x"),
+            ("exclude", b"x"),
+        ] {
+            std::fs::write(r.join(n), data)?;
+        }
+        std::fs::write(r.join("big"), vec![0; MAX_FILE + 1])?;
+        symlink("/etc", r.join("outside"))?;
+        let a = scan(r, &["exclude".into()])?;
+        assert_eq!(a.files.len(), 2);
+        assert_eq!(a.files[0].path, "ok.rs");
+        std::fs::write(r.join("ok.rs"), "new")?;
+        let b = scan(r, &["exclude".into()])?;
+        assert_eq!(a.files[0].id, b.files[0].id);
+        assert_ne!(a.files[0].hash, b.files[0].hash);
         Ok(())
     }
 }

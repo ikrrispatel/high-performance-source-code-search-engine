@@ -1,22 +1,3 @@
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use proptest::prelude::*;
-    proptest! {#[test]fn roundtrip(ids in proptest::collection::btree_set(0u32..1000000,0..300)){let mut buf=Vec::new();let mut prev=0;for &i in &ids{put(i-prev,&mut buf);prev=i;}prop_assert_eq!(decode(&buf,false).unwrap().0,ids.into_iter().collect::<Vec<_>>());}}
-    #[test]
-    fn algebra() {
-        assert_eq!(intersect(&[1, 3, 5], &[2, 3, 5]), [3, 5]);
-        assert_eq!(union(&[1, 3], &[2, 3]), [1, 2, 3]);
-        for bad in [
-            vec![128],
-            vec![255; 6],
-            vec![1, 0],
-            vec![255, 255, 255, 255, 16],
-        ] {
-            assert!(decode(&bad, false).is_err());
-        }
-    }
-}
 use anyhow::{Context, Result, ensure};
 use serde::{Deserialize, Serialize};
 use std::cmp::Ordering;
@@ -113,4 +94,24 @@ fn merge(mut a: &[u32], mut b: &[u32], all: bool) -> Vec<u32> {
         out.extend_from_slice(b)
     }
     out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use proptest::prelude::*;
+    proptest! {#[test]fn roundtrip(ids in proptest::collection::btree_set(0u32..1000000,0..300)){let mut buf=Vec::new();let mut prev=0;for &i in &ids{put(i-prev,&mut buf);prev=i;}prop_assert_eq!(decode(&buf,false).unwrap().0,ids.into_iter().collect::<Vec<_>>());}}
+    #[test]
+    fn algebra() {
+        assert_eq!(intersect(&[1, 3, 5], &[2, 3, 5]), [3, 5]);
+        assert_eq!(union(&[1, 3], &[2, 3]), [1, 2, 3]);
+        for bad in [
+            vec![128],
+            vec![255; 6],
+            vec![1, 0],
+            vec![255, 255, 255, 255, 16],
+        ] {
+            assert!(decode(&bad, false).is_err());
+        }
+    }
 }
