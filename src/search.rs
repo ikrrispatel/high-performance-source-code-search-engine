@@ -133,6 +133,7 @@ pub fn retrieve(seg: &Segment, active: &[bool], e: &Expr, check: &Check) -> Resu
             check()?;
             candidates += 1;
             if let Some(span) = verify(&seg.docs[i], e) {
+                ensure!(seg.docs[i].src.text.get(span.clone()).is_some(), "bad span");
                 found.push((i, span))
             }
         }

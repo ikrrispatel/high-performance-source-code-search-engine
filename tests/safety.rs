@@ -35,3 +35,10 @@ fn filter_values() {
     assert!(parse("term:a-b", false).is_err());
     assert!(parse(&format!("term:{}", "a".repeat(129)), false).is_err());
 }
+#[test]
+fn ignore_limits() -> Result<()> {
+    let root = tempfile::tempdir()?;
+    fs::write(root.path().join(".gitignore"), "x\n".repeat(9000))?;
+    assert!(siftline::scan::scan(root.path(), &[]).is_err());
+    Ok(())
+}

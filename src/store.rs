@@ -2,6 +2,22 @@
 mod tests {
     use super::*;
     #[test]
+    fn damaged_ranges() -> Result<()> {
+        let t = tempfile::tempdir()?;
+        let db = Store::open(t.path())?;
+        let mut s = crate::index::build(
+            vec![crate::scan::Source::new("x.rs".into(), "fn x(){}".into())],
+            1,
+        )?;
+        s.docs[0].symbols[0].start = usize::MAX;
+        let mut m = Manifest::new("root".into());
+        m.segments.push(db.write(&s)?);
+        m.live.insert("x.rs".into(), 0);
+        db.publish(&m)?;
+        assert!(db.read().is_err());
+        Ok(())
+    }
+    #[test]
     fn recovery() -> Result<()> {
         let t = tempfile::tempdir()?;
         let db = Store::open(t.path())?;
@@ -17,6 +33,14 @@ mod tests {
         assert_eq!(db.read()?.manifest.live.len(), 1);
         m.version = 77;
         assert!(db.publish(&m).is_err());
+        let incompatible = serde_json::to_vec(&m)?;
+        db.atomic(
+            "CURRENT",
+            &[digest(&incompatible).into_bytes(), incompatible].concat(),
+        )?;
+        assert!(db.read().is_err());
+        m.version = FORMAT;
+        db.publish(&m)?;
         std::fs::write(t.path().join(format!("{key}.seg")), b"bad")?;
         assert!(db.read().is_err());
         std::fs::write(t.path().join("CURRENT"), b"broken")?;
@@ -226,6 +250,18 @@ impl Store {
             ensure!(
                 s.docs.windows(2).all(|p| p[0].src.path < p[1].src.path),
                 "unsorted docs"
+            );
+            ensure!(
+                s.docs.len() <= 50_000
+                    && s.docs
+                        .iter()
+                        .all(|d| d.src.text.len() <= crate::scan::MAX_FILE
+                            && d.symbols.iter().all(|sym| d
+                                .src
+                                .text
+                                .get(sym.start..sym.end)
+                                .is_some())),
+                "invalid document or symbol range"
             );
             active.push(
                 s.docs

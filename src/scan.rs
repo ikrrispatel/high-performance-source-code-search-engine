@@ -75,6 +75,8 @@ pub struct Inventory {
     pub skipped: usize,
     pub bytes: usize,
     visited: usize,
+    ignore_bytes: usize,
+    ignore_lines: usize,
 }
 fn read(dir: &Dir, name: &str) -> Result<Option<String>> {
     let mut bytes = Vec::new();
@@ -90,6 +92,10 @@ fn read(dir: &Dir, name: &str) -> Result<Option<String>> {
 pub fn scan(root: &Path, exclude: &[String]) -> Result<Inventory> {
     ensure!(!root.symlink_metadata()?.is_symlink(), "symlink root");
     let mut rules = GitignoreBuilder::new("");
+    ensure!(
+        exclude.len() <= 1024 && exclude.iter().map(String::len).sum::<usize>() <= 65536,
+        "exclusion budget"
+    );
     for pat in exclude {
         rules.add_line(None, pat)?;
     }
@@ -118,6 +124,12 @@ impl Inventory {
                 ensure!(md.is_file(), "invalid ignore file");
                 let data = read(dir, ".gitignore")?
                     .ok_or_else(|| anyhow::anyhow!("invalid ignore data"))?;
+                self.ignore_bytes += data.len();
+                self.ignore_lines += data.lines().count();
+                ensure!(
+                    self.ignore_bytes <= 1 << 20 && self.ignore_lines <= 8192,
+                    "ignore budget"
+                );
                 for line in data.lines() {
                     rules.add_line(None, line)?;
                 }

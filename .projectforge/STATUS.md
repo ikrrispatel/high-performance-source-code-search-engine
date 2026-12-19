@@ -109,3 +109,8 @@ Main branch. Follow the last checkpoint below, then the next planned row. Releas
 - M16B -> planned; evidence=none; commit=pending
 - M16 -> implemented; evidence=none; commit=pending
 - M16 -> validated; evidence=python3 experiments/measure.py DATA reports/baseline.json, verify counts, samples, AST totals and single-file deltas; commit=pending
+- M16 -> committed; evidence=none; commit=112fe52ee61b700ad6a1de71c1a4879e2aa79667
+- M16 -> verified; evidence=python3 experiments/measure.py DATA reports/baseline.json, verify counts, samples, AST totals and single-file deltas passed, HEAD and linked author checked; commit=112fe52ee61b700ad6a1de71c1a4879e2aa79667
+- M16B -> in_progress; evidence=none; commit=pending
+- M16B -> implemented; evidence=none; commit=pending
+- M16B -> validated; evidence=cargo test --lib --test safety plus release profile on small corpus, 9416 symbols; commit=pending

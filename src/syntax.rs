@@ -79,7 +79,23 @@ pub fn extract(lang: &str, text: &str) -> Result<Vec<Symbol>> {
     };
     let mut parser = Parser::new();
     parser.set_language(&grammar.into())?;
-    let tree = parser.parse(text, None).context("parse failed")?;
+    let mut callbacks = 0usize;
+    let mut progress = |_: &tree_sitter::ParseState| {
+        callbacks += 1;
+        if callbacks > 500_000 {
+            std::ops::ControlFlow::Break(())
+        } else {
+            std::ops::ControlFlow::Continue(())
+        }
+    };
+    let options = tree_sitter::ParseOptions::new().progress_callback(&mut progress);
+    let tree = parser
+        .parse_with_options(
+            &mut |offset, _| text.as_bytes().get(offset..).unwrap_or_default(),
+            None,
+            Some(options),
+        )
+        .context("parse failed or exceeded progress budget")?;
     let mut c = tree.walk();
     let mut out = Vec::new();
     loop {
