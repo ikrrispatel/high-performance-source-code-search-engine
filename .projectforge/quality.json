@@ -1,5 +1,5 @@
 {
-  "stage": "portfolio",
+  "stage": "publication",
   "domain": "systems engineering and information retrieval",
   "complexity": "advanced",
   "acceptance_criteria": [
@@ -357,7 +357,7 @@
       "evidence": [
         ".github/workflows/ci.yml"
       ],
-      "result": "Workflow configured and parsed, host verification awaits publication"
+      "result": "Read-only workflow configured and locally checked. Published runs are available from the repository Actions page."
     },
     "documentation": {
       "status": "pass",
@@ -383,8 +383,10 @@
   },
   "critical_findings": [],
   "publication_approval": {
-    "status": "pending",
+    "status": "approved",
     "record": "reports/release-readiness.md",
-    "reason": "Required human review of implementation and actual results in the authoritative rank-14 entry"
+    "reviewed_commit": "0fd8cd724da2fb092e381f7467b03cbbed0c64f1",
+    "review_date": "2026-12-19",
+    "reason": "The project owner explicitly confirmed human review of the implementation, consolidated delivery report, measured performance, limitations and independent engineering review, and authorized the public v0.1.0 source release."
   }
 }

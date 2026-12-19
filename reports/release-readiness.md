@@ -1,6 +1,14 @@
-# Siftline 0.1.0 · release candidate
+# Siftline v0.1.0 · publication review
 
-Source-only Unix release proposed for ikrrispatel/high-performance-source-code-search-engine. The engine and its experiments are locally validated. This document records a candidate, not a published version. Rank 14 calls for human review of implementation and measured results before publication. Independent agent review and standing authorization are separately recorded. No human review is claimed.
+## Owner approval
+
+On December 19, 2026 the project owner confirmed human review of commit `0fd8cd724da2fb092e381f7467b03cbbed0c64f1`, the consolidated delivery report, measured benchmarks, documented limitations and independent engineering review. The owner explicitly approved public release under `ikrrispatel/high-performance-source-code-search-engine`. This satisfies the separate human review requirement for portfolio rank 14.
+
+The release preserves the implementation and measurements. It includes the original MIT-licensed source, tests, experiments, CI and derived evidence. Prepared third-party source, archives, local indexes and credentials remain outside the release.
+
+## Reconciliation
+
+All 26 commits through the reviewed revision matched the configured Git identity and the authenticated GitHub account's linked email. The 24 distinct milestone commits have 144 ordered lifecycle events. Validation checked each changed path, parent revision and committed and verified HEAD. Release administration is outside those counts.
 
 ## Validation record
 
@@ -9,7 +17,7 @@ Source-only Unix release proposed for ikrrispatel/high-performance-source-code-s
 - [Corpus](corpus.json), [measurement protocol](method.md), [performance](optimization.md), [small](oracle-small.json) and [large](oracle-large.json) oracle outputs record the two data scales. These results include slower one-off searches, compression CPU costs, limited ranking evidence and the common-term regression.
 - Gitleaks 8.30.1 history and working tree scans with redaction found no leaks. Trivy 0.77.0 filesystem checks reported zero Cargo.lock vulnerabilities and no blocking findings. Cargo audit 0.23.0 checked 117 packages against 1,663 advisories with no vulnerabilities. Semgrep 1.189.0 ran three local rules and eleven additional Rust registry rules. The three example argument warnings were remediated and the rerun was clean. Findings apply only to the scanned inputs and databases.
 - [License review](../references/LICENSE_REVIEW.md) and [dependency inventory](../references/dependencies.json) cover original MIT work, supporting crates and local-only upstream sources. The source repository excludes archives, prepared data, index generations, build outputs and the local graph.
-- CI configuration uses read-only permissions, a pinned checkout, locked Rust builds, digest-verified scanner binaries and a self-contained search fixture. YAML and local checks passed. Hosted run, tag and release verification require publication.
+- CI configuration uses read-only permissions, a pinned checkout, locked Rust builds, digest-verified scanner binaries and a self-contained search fixture. YAML and local checks passed. See the [hosted workflow history](https://github.com/ikrrispatel/high-performance-source-code-search-engine/actions/workflows/ci.yml) for branch and tag results.
 - Reproducible commands and measurement limits are in [README](../README.md). [Resume evidence](resume-evidence.md) links supported claims. The workspace gate and reconciliation record are in [.projectforge](../.projectforge/STATUS.md).
 
-Use v0.1.0 only after the publication gate passes. Verify default branch, hosted checks, tag, public release, metadata, profile and contributions against the final revision. Never publish the local corpus.
+The [versioned release](https://github.com/ikrrispatel/high-performance-source-code-search-engine/releases/tag/v0.1.0) identifies the published revision. Interpret the results with the [method and cache limitations](method.md) and [full comparison tables](optimization.md).

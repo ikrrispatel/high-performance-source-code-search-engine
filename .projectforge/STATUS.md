@@ -1,6 +1,6 @@
 # Status
 
-Main branch. Follow the last checkpoint below, then the next planned row. Release awaits the full engineering gates and rank-14 human review of implementation and results. Vault validation passed. GitHub identity checked against the authenticated account and an attributed public commit. Rust 1.100.1, Apple M4 Pro, 12 cores, 24 GiB, 134 GiB free at preflight. Serena initialized with TypeScript backend only. Superpowers test-driven development and ECC verification consulted. ECC competitive scorecard unsuitable for runtime measurement.
+Main branch. The project owner completed the required rank-14 human review and approved release on December 19, 2026. See the publication checkpoint below. Vault validation passed. GitHub identity checked against the authenticated account and an attributed public commit. Rust 1.100.1, Apple M4 Pro, 12 cores, 24 GiB, 134 GiB free at preflight. Serena initialized with TypeScript backend only. Superpowers test-driven development and ECC verification consulted. ECC competitive scorecard unsuitable for runtime measurement.
 
 ## Milestone checkpoints
 - M01 -> planned; evidence=none; commit=pending
@@ -158,7 +158,7 @@ Graphify update rebuilt the local AST graph. Structural probes resolved retrieve
 - M21 -> committed; evidence=none; commit=6f3115c118c4e1c725f4749fe36998fe7126545b
 - M21 -> verified; evidence=make test, corpus checksums, benchmark tables and reported totals reconciled, history and dependency scan records reviewed passed, HEAD and linked author checked; commit=6f3115c118c4e1c725f4749fe36998fe7126545b
 
-## Local handoff · 2026-12-19
+## Historical pre-approval handoff · 2026-12-19
 
 Release candidate on main. Final implementation evidence at 6f3115c118c4e1c725f4749fe36998fe7126545b. The subsequent handoff commit records its immediate checkpoint and quality manifest. All 24 applicable milestones have exactly six ordered events, 144 total. Verified every implementation path against the corresponding commit diff, each HEAD and the configured author, with 24 unique non-empty milestone commits. Bootstrap scope and final checkpoint reconciliation are separate from these counts.
 
@@ -167,4 +167,8 @@ Release candidate on main. Final implementation evidence at 6f3115c118c4e1c725f4
 - ../../scripts/project_quality_gate.sh . --stage publication passed all technical steps and failed the final manifest check. Stage remains portfolio and approval is pending rank-14 human review. No repository, push, tag, hosted workflow, profile mutation or vault completion is represented as done.
 - The workspace holds a proposed profile review in reports/profile-sync/2026-12-19-siftline.md and a contribution report under reports/contributions. No local activity is added to GitHub totals.
 
-Next action once required review is resolved is to record the decision, run the strict publication gate against the release, verify the exact clean revision and then publish, verify Actions, release, synchronize metadata and update portfolio tracking. Keep ranks and pins unchanged.
+## Publication checkpoint · 2026-12-19
+
+Owner approval of `0fd8cd724da2fb092e381f7467b03cbbed0c64f1` is recorded in [release readiness](../reports/release-readiness.md). This resolves the earlier pending review. The 26 reviewed commits and all 144 original checkpoint events are preserved. Identity, linked email, historical file inventory, corpus checksums, 117 package license declarations and benchmark tables were checked again. No corpus data, generated index or build outputs are tracked.
+
+For the exact release revision use the [v0.1.0 tag](https://github.com/ikrrispatel/high-performance-source-code-search-engine/tree/v0.1.0). The release procedure requires a clean worktree, the strict publication gate, history and tree scans and hosted CI verification. The ProjectForge workspace delivery report records final URLs, gate outcomes, profile updates and contribution reconciliation independently of the immutable release tag.
