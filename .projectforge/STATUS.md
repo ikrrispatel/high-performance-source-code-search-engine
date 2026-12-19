@@ -1,3 +1,29 @@
 # Status
 
 Main branch. Follow the last checkpoint below, then the next planned row. Release awaits the full engineering gates and rank-14 human review of implementation and results. Vault validation passed. GitHub identity checked against the authenticated account and an attributed public commit. Rust 1.100.1, Apple M4 Pro, 12 cores, 24 GiB, 134 GiB free at preflight. Serena initialized with TypeScript backend only. Superpowers test-driven development and ECC verification consulted. ECC competitive scorecard unsuitable for runtime measurement.
+
+## Milestone checkpoints
+- M01 -> planned; evidence=none; commit=pending
+- M02 -> planned; evidence=none; commit=pending
+- M03 -> planned; evidence=none; commit=pending
+- M04 -> planned; evidence=none; commit=pending
+- M05 -> planned; evidence=none; commit=pending
+- M06 -> planned; evidence=none; commit=pending
+- M07 -> planned; evidence=none; commit=pending
+- M08 -> planned; evidence=none; commit=pending
+- M09 -> planned; evidence=none; commit=pending
+- M10 -> planned; evidence=none; commit=pending
+- M11 -> planned; evidence=none; commit=pending
+- M12 -> planned; evidence=none; commit=pending
+- M13 -> planned; evidence=none; commit=pending
+- M14 -> planned; evidence=none; commit=pending
+- M15 -> planned; evidence=none; commit=pending
+- M16 -> planned; evidence=none; commit=pending
+- M17 -> planned; evidence=none; commit=pending
+- M18 -> planned; evidence=none; commit=pending
+- M19 -> planned; evidence=none; commit=pending
+- M20 -> planned; evidence=none; commit=pending
+- M21 -> planned; evidence=none; commit=pending
+- M01 -> in_progress; evidence=none; commit=pending
+- M01 -> implemented; evidence=none; commit=pending
+- M01 -> validated; evidence=test "$(grep -c '/tree/' references/REFERENCE_ANALYSIS.md)" = 13 && test -s references/LICENSE_REVIEW.md; commit=pending
