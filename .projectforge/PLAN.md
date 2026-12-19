@@ -1,0 +1,5 @@
+# Project 008 · rank 14
+
+Advanced systems engineering. Single integration branch main. Follow M01–M21 in order with the workspace checkpoint command, focused evidence and separate commits. Read-only research, judgment collection and independent review can run concurrently. No other implementation branches. See MILESTONES for acceptance. Run the workspace portfolio and publication gates before release. Rank 14 is explicitly assigned even though the generic selector suggests an already published QuantScientist. Preserve vault metadata.
+
+The C++ matching engine covers replay and latency. The Go workflow engine covers durable coordination. This project adds native Rust posting algorithms, compiler tooling and immutable search generations. Keep relevance separate from candidate correctness. Compare compressed postings, exhaustive scan and ripgrep, measure memory, tails and update cost on pinned public sources. Graph-based contextual retrieval would require graph traversal or learned context. Neither belongs here. Target systems, search, infrastructure, performance and quant development roles.

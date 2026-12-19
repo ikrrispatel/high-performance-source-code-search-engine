@@ -1,0 +1,7 @@
+/target/
+/graphify-out/
+/.corpus/
+/.index/
+__pycache__/
+*.profraw
+.DS_Store

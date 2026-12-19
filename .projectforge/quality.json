@@ -1,0 +1,117 @@
+{
+  "stage": "infrastructure",
+  "domain": "systems engineering and information retrieval",
+  "complexity": "advanced",
+  "acceptance_criteria": [
+    {
+      "id": "M01",
+      "description": "Reference audit",
+      "status": "pending"
+    },
+    {
+      "id": "M02",
+      "description": "Snapshot architecture and safety",
+      "status": "pending"
+    },
+    {
+      "id": "M03",
+      "description": "Licensed corpus and judgments",
+      "status": "pending"
+    },
+    {
+      "id": "M04",
+      "description": "Rooted traversal and fingerprints",
+      "status": "pending"
+    },
+    {
+      "id": "M05",
+      "description": "Sorted postings and compression",
+      "status": "pending"
+    },
+    {
+      "id": "M06",
+      "description": "Syntax extraction",
+      "status": "pending"
+    },
+    {
+      "id": "M07",
+      "description": "Parallel trigram and term construction",
+      "status": "pending"
+    },
+    {
+      "id": "M08",
+      "description": "Durable segment format",
+      "status": "pending"
+    },
+    {
+      "id": "M09",
+      "description": "Incremental generations and compaction",
+      "status": "pending"
+    },
+    {
+      "id": "M10",
+      "description": "Grammar and regex planning",
+      "status": "pending"
+    },
+    {
+      "id": "M11",
+      "description": "Boolean retrieval and verification",
+      "status": "pending"
+    },
+    {
+      "id": "M12",
+      "description": "Scoring and ranking",
+      "status": "pending"
+    },
+    {
+      "id": "M13",
+      "description": "Concurrent search API",
+      "status": "pending"
+    },
+    {
+      "id": "M14",
+      "description": "Local CLI and diagnostics",
+      "status": "pending"
+    },
+    {
+      "id": "M15",
+      "description": "Differential and adversarial validation",
+      "status": "pending"
+    },
+    {
+      "id": "M16",
+      "description": "Performance and retrieval evaluation",
+      "status": "pending"
+    },
+    {
+      "id": "M17",
+      "description": "Measured optimization",
+      "status": "pending"
+    },
+    {
+      "id": "M18",
+      "description": "CI and security checks",
+      "status": "pending"
+    },
+    {
+      "id": "M19",
+      "description": "Engineering and reproduction guide",
+      "status": "pending"
+    },
+    {
+      "id": "M20",
+      "description": "Independent review and remediation",
+      "status": "pending"
+    },
+    {
+      "id": "M21",
+      "description": "Release evidence and reconciliation",
+      "status": "pending"
+    }
+  ],
+  "evidence": {},
+  "critical_findings": [],
+  "publication_approval": {
+    "status": "pending"
+  }
+}
