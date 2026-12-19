@@ -94,7 +94,7 @@ impl Engine {
     ) -> Result<Results> {
         let start = Instant::now();
         self.inflight
-            .fetch_update(Ordering::Acquire, Ordering::Relaxed, |n| {
+            .try_update(Ordering::Acquire, Ordering::Relaxed, |n| {
                 (n < self.max).then_some(n + 1)
             })
             .map_err(|_| anyhow!("busy"))?;
