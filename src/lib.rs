@@ -3,6 +3,7 @@ pub mod index;
 pub mod posting;
 pub mod query;
 pub mod scan;
+pub mod search;
 pub mod store;
 pub mod syntax;
 pub mod update;
