@@ -130,3 +130,8 @@ M01–M16B completed on main. Additional M15A and M16B safety milestones were pl
 - M18 -> in_progress; evidence=none; commit=pending
 - M18 -> implemented; evidence=none; commit=pending
 - M18 -> validated; evidence=make test, Ruff, YAML load, LLVM coverage, history and tree Gitleaks, cargo audit, Trivy, Semgrep three rules, license metadata validated; commit=pending
+- M18 -> committed; evidence=none; commit=fdea266b3fe20ce6628d067a0333218f0fbb9175
+- M18 -> verified; evidence=make test, Ruff, YAML load, LLVM coverage, history and tree Gitleaks, cargo audit, Trivy, Semgrep three rules, license metadata validated passed, HEAD and linked author checked; commit=fdea266b3fe20ce6628d067a0333218f0fbb9175
+- M19 -> in_progress; evidence=none; commit=pending
+- M19 -> implemented; evidence=none; commit=pending
+- M19 -> validated; evidence=smoke.py, CLI run against src, cargo doc, comparison tables reproduced exactly and MIT license checked; commit=pending
