@@ -4,6 +4,9 @@ import json
 from pathlib import Path
 from statistics import median
 
+if not __debug__:
+    raise SystemExit("Run with Python assertions enabled")
+
 
 def read(name):
     return json.loads(Path("reports", name + ".json").read_text())

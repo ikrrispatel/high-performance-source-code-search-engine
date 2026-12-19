@@ -12,6 +12,9 @@ import tempfile
 import time
 from pathlib import Path
 
+if not __debug__:
+    raise SystemExit("Run with Python assertions enabled")
+
 data = Path(sys.argv[1]).resolve()
 bin_dir = Path(os.getenv("CARGO_TARGET_DIR", "target")).resolve() / "release"
 exe = bin_dir / "siftline"
@@ -103,11 +106,13 @@ def baseline(src, cmd, q):
     results = {}
     expected = direct()
     for fun in [direct, rg, cli]:
-        assert fun() == expected
+        if fun() != expected:
+            raise ValueError("membership count mismatch")
         values = []
         for _ in range(5):
             t = time.perf_counter()
-            assert fun() == expected
+            if fun() != expected:
+                raise ValueError("membership count mismatch")
             values.append((time.perf_counter() - t) * 1000)
         results[fun.__name__] = values
     return results

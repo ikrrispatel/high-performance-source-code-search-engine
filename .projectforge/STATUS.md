@@ -135,3 +135,8 @@ M01–M16B completed on main. Additional M15A and M16B safety milestones were pl
 - M19 -> in_progress; evidence=none; commit=pending
 - M19 -> implemented; evidence=none; commit=pending
 - M19 -> validated; evidence=smoke.py, CLI run against src, cargo doc, comparison tables reproduced exactly and MIT license checked; commit=pending
+- M19 -> committed; evidence=none; commit=db5f8fa833149b4fbf1d246537fe6e746a9bdea3
+- M19 -> verified; evidence=smoke.py, CLI run against src, cargo doc, comparison tables reproduced exactly and MIT license checked passed, HEAD and linked author checked; commit=db5f8fa833149b4fbf1d246537fe6e746a9bdea3
+- M20 -> in_progress; evidence=none; commit=pending
+- M20 -> implemented; evidence=none; commit=pending
+- M20 -> validated; evidence=cargo test --release safety and oracle, both release oracle path sets unchanged, paired posting_cost, -O refusal, checksums, Ruff and tables; commit=pending

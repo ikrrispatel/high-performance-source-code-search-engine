@@ -5,6 +5,9 @@ import json
 import sys
 from pathlib import Path
 
+if not __debug__:
+    raise SystemExit("Run with Python assertions enabled")
+
 root = Path(sys.argv[1])
 metadata = json.loads(Path("reports/corpus.json").read_text())
 for scale, sources in [("small", metadata[:4]), ("large", metadata)]:

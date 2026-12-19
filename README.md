@@ -97,6 +97,7 @@ Install Python 3.11+, make, curl, ripgrep, rustfmt and Clippy. Set `DATA` to a f
 make test
 cargo build --release --locked --examples
 cargo build --release --locked
+export PATH="${CARGO_TARGET_DIR:-target}/release:$PATH"
 DATA=$(mktemp -d)/public-code
 python3 experiments/corpus.py "$DATA" > "$DATA.json"
 diff -u reports/corpus.json "$DATA.json"
@@ -104,6 +105,7 @@ python3 experiments/check_corpus.py "$DATA"
 for s in small large; do
   siftline --index "$DATA/db-$s" index "$DATA/$s"
   cargo run --release --locked --example oracle -- "$DATA/$s" "$DATA/db-$s" > "$DATA/$s.json"
+  cargo run --release --locked --example posting_cost -- "$DATA/db-$s" > "$DATA/postings-$s.json"
   diff -u "reports/oracle-$s.json" "$DATA/$s.json"
 done
 python3 experiments/measure.py "$DATA" "$DATA/repeat.json"

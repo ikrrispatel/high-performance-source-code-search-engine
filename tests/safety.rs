@@ -42,3 +42,23 @@ fn ignore_limits() -> Result<()> {
     assert!(siftline::scan::scan(root.path(), &[]).is_err());
     Ok(())
 }
+
+#[test]
+fn nested_ignores_and_failed_update_leave_snapshot_intact() -> Result<()> {
+    let base = tempfile::tempdir()?;
+    let root = base.path().join("r");
+    let nested = root.join("child");
+    let db = base.path().join("db");
+    fs::create_dir_all(&nested)?;
+    fs::write(root.join(".gitignore"), "*.log\n")?;
+    fs::write(nested.join(".gitignore"), "!keep.log\n")?;
+    fs::write(nested.join("keep.log"), "abc")?;
+    fs::write(nested.join("skip.log"), "xyz")?;
+    assert_eq!(refresh(&root, &db, 2, &[], false)?.files, 1);
+    fs::write(nested.join(".gitignore"), [0xff])?;
+    assert!(refresh(&root, &db, 2, &[], false).is_err());
+    let s = Snapshot::load(&db)?;
+    assert_eq!(s.manifest.generation, 1);
+    assert!(s.manifest.live.contains_key("child/keep.log"));
+    Ok(())
+}
