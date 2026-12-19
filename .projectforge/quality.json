@@ -1,117 +1,390 @@
 {
-  "stage": "infrastructure",
+  "stage": "portfolio",
   "domain": "systems engineering and information retrieval",
   "complexity": "advanced",
   "acceptance_criteria": [
     {
+      "id": "correctness",
+      "description": "Exact membership on pinned corpus and property queries",
+      "status": "pass",
+      "evidence": [
+        "reports/oracle-large.json"
+      ]
+    },
+    {
+      "id": "maintenance",
+      "description": "Atomic generations, incremental updates, safe reverts and concurrent readers",
+      "status": "pass",
+      "evidence": [
+        "reports/review.md"
+      ]
+    },
+    {
+      "id": "performance",
+      "description": "Measured indexing, compression, relevance, memory and retrieval trade-offs across two source scales",
+      "status": "pass",
+      "evidence": [
+        "reports/optimization.md"
+      ]
+    },
+    {
+      "id": "licensing",
+      "description": "Record every upstream and avoid bundled data",
+      "status": "pass",
+      "evidence": [
+        "references/LICENSE_REVIEW.md"
+      ]
+    },
+    {
+      "id": "security",
+      "description": "No unresolved high findings after independent review and scan reruns",
+      "status": "pass",
+      "evidence": [
+        "reports/release-readiness.md"
+      ]
+    },
+    {
       "id": "M01",
       "description": "Reference audit",
-      "status": "pending"
+      "status": "pass",
+      "evidence": [
+        "references",
+        ".projectforge/MILESTONE_EVENTS.jsonl"
+      ]
     },
     {
       "id": "M02",
       "description": "Snapshot architecture and safety",
-      "status": "pending"
+      "status": "pass",
+      "evidence": [
+        "docs/design.md",
+        ".projectforge/MILESTONE_EVENTS.jsonl"
+      ]
     },
     {
       "id": "M03",
       "description": "Licensed corpus and judgments",
-      "status": "pending"
+      "status": "pass",
+      "evidence": [
+        "experiments",
+        "reports/corpus.json",
+        "references/LICENSE_REVIEW.md",
+        ".projectforge/MILESTONE_EVENTS.jsonl"
+      ]
     },
     {
       "id": "M04",
       "description": "Rooted traversal and fingerprints",
-      "status": "pending"
+      "status": "pass",
+      "evidence": [
+        "Cargo.toml",
+        "Cargo.lock",
+        "src/lib.rs",
+        "src/scan.rs",
+        ".projectforge/MILESTONE_EVENTS.jsonl"
+      ]
     },
     {
       "id": "M05",
       "description": "Sorted postings and compression",
-      "status": "pending"
+      "status": "pass",
+      "evidence": [
+        "src/posting.rs",
+        ".projectforge/MILESTONE_EVENTS.jsonl"
+      ]
     },
     {
       "id": "M06",
       "description": "Syntax extraction",
-      "status": "pending"
+      "status": "pass",
+      "evidence": [
+        "src/syntax.rs",
+        ".projectforge/MILESTONE_EVENTS.jsonl"
+      ]
     },
     {
       "id": "M07",
       "description": "Parallel trigram and term construction",
-      "status": "pending"
+      "status": "pass",
+      "evidence": [
+        "src/index.rs",
+        ".projectforge/MILESTONE_EVENTS.jsonl"
+      ]
     },
     {
       "id": "M08",
       "description": "Durable segment format",
-      "status": "pending"
+      "status": "pass",
+      "evidence": [
+        "src/store.rs",
+        ".projectforge/MILESTONE_EVENTS.jsonl"
+      ]
     },
     {
       "id": "M09",
       "description": "Incremental generations and compaction",
-      "status": "pending"
+      "status": "pass",
+      "evidence": [
+        "src/update.rs",
+        ".projectforge/MILESTONE_EVENTS.jsonl"
+      ]
     },
     {
       "id": "M10",
       "description": "Grammar and regex planning",
-      "status": "pending"
+      "status": "pass",
+      "evidence": [
+        "src/query.rs",
+        ".projectforge/MILESTONE_EVENTS.jsonl"
+      ]
     },
     {
       "id": "M11",
       "description": "Boolean retrieval and verification",
-      "status": "pending"
+      "status": "pass",
+      "evidence": [
+        "src/search.rs",
+        ".projectforge/MILESTONE_EVENTS.jsonl"
+      ]
     },
     {
       "id": "M12",
       "description": "Scoring and ranking",
-      "status": "pending"
+      "status": "pass",
+      "evidence": [
+        "src/rank.rs",
+        ".projectforge/MILESTONE_EVENTS.jsonl"
+      ]
     },
     {
       "id": "M13",
       "description": "Concurrent search API",
-      "status": "pending"
+      "status": "pass",
+      "evidence": [
+        "src/service.rs",
+        ".projectforge/MILESTONE_EVENTS.jsonl"
+      ]
     },
     {
       "id": "M14",
       "description": "Local CLI and diagnostics",
-      "status": "pending"
+      "status": "pass",
+      "evidence": [
+        "src/main.rs",
+        "tests/cli.rs",
+        "src/service.rs",
+        ".projectforge/MILESTONE_EVENTS.jsonl"
+      ]
     },
     {
       "id": "M15",
       "description": "Differential and adversarial validation",
-      "status": "pending"
+      "status": "pass",
+      "evidence": [
+        "tests/oracle.rs",
+        "examples/oracle.rs",
+        "src/update.rs",
+        ".projectforge/MILESTONE_EVENTS.jsonl"
+      ]
     },
     {
       "id": "M16",
       "description": "Performance and retrieval evaluation",
-      "status": "pending"
+      "status": "pass",
+      "evidence": [
+        "experiments/measure.py",
+        "examples/profile.rs",
+        "reports/baseline.json",
+        "reports/method.md",
+        ".projectforge/MILESTONE_EVENTS.jsonl"
+      ]
     },
     {
       "id": "M17",
       "description": "Measured optimization",
-      "status": "pending"
+      "status": "pass",
+      "evidence": [
+        "src/search.rs",
+        "experiments/summarize.py",
+        "reports/optimization.md",
+        "reports/results.json",
+        "reports/oracle-large.json",
+        "reports/oracle-small.json",
+        ".projectforge/MILESTONE_EVENTS.jsonl"
+      ]
     },
     {
       "id": "M18",
       "description": "CI and security checks",
-      "status": "pending"
+      "status": "pass",
+      "evidence": [
+        ".github/workflows/ci.yml",
+        "Makefile",
+        "experiments/smoke.py",
+        "semgrep.yml",
+        "references/dependencies.json",
+        "src",
+        ".projectforge/MILESTONE_EVENTS.jsonl"
+      ]
     },
     {
       "id": "M19",
       "description": "Engineering and reproduction guide",
-      "status": "pending"
+      "status": "pass",
+      "evidence": [
+        "README.md",
+        "docs/interview.md",
+        "docs/design.md",
+        "LICENSE",
+        "references/LICENSE_REVIEW.md",
+        ".projectforge/MILESTONE_EVENTS.jsonl"
+      ]
     },
     {
       "id": "M20",
       "description": "Independent review and remediation",
-      "status": "pending"
+      "status": "pass",
+      "evidence": [
+        "reports/review.md",
+        "reports/method.md",
+        "experiments/measure.py",
+        "examples/posting_cost.rs",
+        "tests/safety.rs",
+        ".projectforge/MILESTONE_EVENTS.jsonl"
+      ]
     },
     {
       "id": "M21",
       "description": "Release evidence and reconciliation",
-      "status": "pending"
+      "status": "pass",
+      "evidence": [
+        "reports/resume-evidence.md",
+        "reports/release-readiness.md",
+        ".projectforge/MILESTONE_EVENTS.jsonl"
+      ]
+    },
+    {
+      "id": "M15A",
+      "description": "Preserve source exclusions and retire redundant segment references",
+      "status": "pass",
+      "evidence": [
+        "src/update.rs",
+        "src/store.rs",
+        "src/query.rs",
+        "src/index.rs",
+        "tests/safety.rs",
+        ".gitignore",
+        ".projectforge/MILESTONE_EVENTS.jsonl"
+      ]
+    },
+    {
+      "id": "M16B",
+      "description": "Bound parser and ignore processing and check loaded syntax ranges",
+      "status": "pass",
+      "evidence": [
+        "src/store.rs",
+        "src/syntax.rs",
+        "src/scan.rs",
+        "src/search.rs",
+        "tests/safety.rs",
+        ".projectforge/MILESTONE_EVENTS.jsonl"
+      ]
+    },
+    {
+      "id": "M20A",
+      "description": "Validate experiment arguments",
+      "status": "pass",
+      "evidence": [
+        "examples/oracle.rs",
+        "examples/profile.rs",
+        "examples/posting_cost.rs",
+        ".projectforge/MILESTONE_EVENTS.jsonl"
+      ]
     }
   ],
-  "evidence": {},
+  "evidence": {
+    "acceptance": {
+      "status": "pass",
+      "evidence": [
+        ".projectforge/MILESTONES.md"
+      ],
+      "result": "24 verified local milestones"
+    },
+    "tests": {
+      "status": "pass",
+      "evidence": [
+        "reports/release-readiness.md"
+      ],
+      "result": "19 tests and CLI smoke passed"
+    },
+    "security": {
+      "status": "pass",
+      "evidence": [
+        "reports/release-readiness.md"
+      ],
+      "result": "Clean Gitleaks, Trivy, Semgrep and cargo audit reruns"
+    },
+    "dependencies": {
+      "status": "pass",
+      "evidence": [
+        "references/dependencies.json"
+      ],
+      "result": "117 packages inventoried including root"
+    },
+    "review": {
+      "status": "pass",
+      "evidence": [
+        "reports/review.md"
+      ],
+      "result": "Independent technical reviews and follow-up, no open high findings"
+    },
+    "reference_analysis": {
+      "status": "pass",
+      "evidence": [
+        "references/REFERENCE_ANALYSIS.md"
+      ],
+      "result": "13 source comparisons with immutable revisions"
+    },
+    "license_review": {
+      "status": "pass",
+      "evidence": [
+        "references/LICENSE_REVIEW.md"
+      ],
+      "result": "MIT source-only release and local corpus attribution"
+    },
+    "ci": {
+      "status": "pass",
+      "evidence": [
+        ".github/workflows/ci.yml"
+      ],
+      "result": "Workflow configured and parsed, host verification awaits publication"
+    },
+    "documentation": {
+      "status": "pass",
+      "evidence": [
+        "README.md"
+      ],
+      "result": "Search examples and measurement reproduction"
+    },
+    "domain_validation": {
+      "status": "pass",
+      "evidence": [
+        "reports/oracle-large.json"
+      ],
+      "result": "46 exact query-scale sets including 20 rg agreements, two scales"
+    },
+    "benchmarks": {
+      "status": "pass",
+      "evidence": [
+        "reports/optimization.md"
+      ],
+      "result": "Reproduced comparison tables and recorded raw samples"
+    }
+  },
   "critical_findings": [],
   "publication_approval": {
-    "status": "pending"
+    "status": "pending",
+    "record": "reports/release-readiness.md",
+    "reason": "Required human review of implementation and actual results in the authoritative rank-14 entry"
   }
 }

@@ -155,3 +155,16 @@ M01–M16B completed on main. Additional M15A and M16B safety milestones were pl
 
 Graphify update rebuilt the local AST graph. Structural probes resolved retrieve and refresh. Typed example argument remediation M20A was added after registry scanning and before the final M21 release evidence. Rust 1.100.1 on aarch64-apple-darwin. Locked build, make test, Ruff, release oracle, CLI smoke, cargo doc, cargo llvm-cov and corpus verification passed. See reports/release-readiness.md for measurements. Ran gitleaks git and dir with redaction, cargo audit, trivy fs and semgrep scan using local and p/rust rules with clean reruns. No restricted data tracked. Next checkpoint is strict validation on the final ledger. Hosted operations remain pending the release gate.
 - M21 -> validated; evidence=make test, corpus checksums, benchmark tables and reported totals reconciled, history and dependency scan records reviewed; commit=pending
+- M21 -> committed; evidence=none; commit=6f3115c118c4e1c725f4749fe36998fe7126545b
+- M21 -> verified; evidence=make test, corpus checksums, benchmark tables and reported totals reconciled, history and dependency scan records reviewed passed, HEAD and linked author checked; commit=6f3115c118c4e1c725f4749fe36998fe7126545b
+
+## Local handoff · 2026-12-19
+
+Release candidate on main. Final implementation evidence at 6f3115c118c4e1c725f4749fe36998fe7126545b. The subsequent handoff commit records its immediate checkpoint and quality manifest. All 24 applicable milestones have exactly six ordered events, 144 total. Verified every implementation path against the corresponding commit diff, each HEAD and the configured author, with 24 unique non-empty milestone commits. Bootstrap scope and final checkpoint reconciliation are separate from these counts.
+
+- python3 ../../scripts/validate_milestones.py . --stage publication passed 24/24.
+- ../../scripts/project_quality_gate.sh . --stage portfolio passed with zero failures, including make test, Gitleaks, Trivy, Semgrep and evidence checks.
+- ../../scripts/project_quality_gate.sh . --stage publication passed all technical steps and failed the final manifest check. Stage remains portfolio and approval is pending rank-14 human review. No repository, push, tag, hosted workflow, profile mutation or vault completion is represented as done.
+- The workspace holds a proposed profile review in reports/profile-sync/2026-12-19-siftline.md and a contribution report under reports/contributions. No local activity is added to GitHub totals.
+
+Next action once required review is resolved is to record the decision, run the strict publication gate against the release, verify the exact clean revision and then publish, verify Actions, release, synchronize metadata and update portfolio tracking. Keep ranks and pins unchanged.
