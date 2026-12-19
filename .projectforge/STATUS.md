@@ -147,3 +147,11 @@ M01–M16B completed on main. Additional M15A and M16B safety milestones were pl
 - M20A -> in_progress; evidence=none; commit=pending
 - M20A -> implemented; evidence=none; commit=pending
 - M20A -> validated; evidence=Clippy and format, all release probes on both scales, missing args rejected, 11 p/rust rules clean; commit=pending
+- M20A -> committed; evidence=none; commit=e19cfd0f080b27a74f648299246fc6e202ac6d2e
+- M20A -> verified; evidence=Clippy and format, all release probes on both scales, missing args rejected, 11 p/rust rules clean passed, HEAD and linked author checked; commit=e19cfd0f080b27a74f648299246fc6e202ac6d2e
+- M21 -> implemented; evidence=none; commit=pending
+
+## Candidate checks
+
+Graphify update rebuilt the local AST graph. Structural probes resolved retrieve and refresh. Typed example argument remediation M20A was added after registry scanning and before the final M21 release evidence. Rust 1.100.1 on aarch64-apple-darwin. Locked build, make test, Ruff, release oracle, CLI smoke, cargo doc, cargo llvm-cov and corpus verification passed. See reports/release-readiness.md for measurements. Ran gitleaks git and dir with redaction, cargo audit, trivy fs and semgrep scan using local and p/rust rules with clean reruns. No restricted data tracked. Next checkpoint is strict validation on the final ledger. Hosted operations remain pending the release gate.
+- M21 -> validated; evidence=make test, corpus checksums, benchmark tables and reported totals reconciled, history and dependency scan records reviewed; commit=pending
