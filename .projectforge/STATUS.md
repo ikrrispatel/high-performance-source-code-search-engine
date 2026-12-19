@@ -37,3 +37,8 @@ Main branch. Follow the last checkpoint below, then the next planned row. Releas
 - M03 -> in_progress; evidence=none; commit=pending
 - M03 -> implemented; evidence=none; commit=pending
 - M03 -> validated; evidence=ruff check experiments and check_corpus.py on pinned corpus, both scales and 12 labels; commit=pending
+- M03 -> committed; evidence=none; commit=044450c4f431e97ecfffc35162d8368223e52c31
+- M03 -> verified; evidence=ruff check experiments and check_corpus.py on pinned corpus, both scales and 12 labels passed, HEAD and linked author checked; commit=044450c4f431e97ecfffc35162d8368223e52c31
+- M04 -> in_progress; evidence=none; commit=pending
+- M04 -> implemented; evidence=none; commit=pending
+- M04 -> validated; evidence=cargo test --offline --locked -q scan; commit=pending
