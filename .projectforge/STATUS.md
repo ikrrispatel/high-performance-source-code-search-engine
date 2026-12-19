@@ -114,3 +114,14 @@ Main branch. Follow the last checkpoint below, then the next planned row. Releas
 - M16B -> in_progress; evidence=none; commit=pending
 - M16B -> implemented; evidence=none; commit=pending
 - M16B -> validated; evidence=cargo test --lib --test safety plus release profile on small corpus, 9416 symbols; commit=pending
+- M16B -> committed; evidence=none; commit=a6b54a0add1eb8d2f3152ac101fff92000fc913f
+- M16B -> verified; evidence=cargo test --lib --test safety plus release profile on small corpus, 9416 symbols passed, HEAD and linked author checked; commit=a6b54a0add1eb8d2f3152ac101fff92000fc913f
+- M17 -> in_progress; evidence=none; commit=pending
+
+## Local reproduction
+
+A native toolchain was missing at preflight. For this workspace only, start at the ProjectForge root, export CARGO_HOME="$PWD/.tooling/search-cargo" RUSTUP_HOME="$PWD/.tooling/search-rustup" CARGO_TARGET_DIR="$PWD/.tooling/search-target", then export PATH="$CARGO_HOME/bin:$PATH" before entering this repository. DATA is ../../.tooling/search-data, with v2-small and v2-large stores. For a fresh environment follow README.md. Pinned comparison uses the same CLI with a fresh store for each build. Author linkage checked via matching attributed public commit 78b2cf10. No credentials stored.
+
+M01–M16B completed on main. Additional M15A and M16B safety milestones were planned before their changes in response to independent review. No shared commits. No external repository or profile changes. After optimization, check CI, reproduction, review remediation and release evidence. Publication is conditional on the full gate including human review specified by the rank-14 entry.
+- M17 -> implemented; evidence=none; commit=pending
+- M17 -> validated; evidence=Release oracle on both scales, 46 exact sets and 20 rg checks, 128 generated cases and paired measure.py results; commit=pending

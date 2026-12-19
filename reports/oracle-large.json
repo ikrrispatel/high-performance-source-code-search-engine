@@ -9,7 +9,7 @@
     "total": 7961
   },
   {
-    "candidates": 13,
+    "candidates": 15,
     "fn": 0,
     "fp": 0,
     "insensitive": false,
@@ -45,7 +45,7 @@
     "total": 1327
   },
   {
-    "candidates": 16,
+    "candidates": 22,
     "fn": 0,
     "fp": 0,
     "insensitive": false,
@@ -72,7 +72,7 @@
     "total": 100
   },
   {
-    "candidates": 11,
+    "candidates": 14,
     "fn": 0,
     "fp": 0,
     "insensitive": false,
@@ -90,7 +90,7 @@
     "total": 26
   },
   {
-    "candidates": 125,
+    "candidates": 133,
     "fn": 0,
     "fp": 0,
     "insensitive": false,
@@ -189,7 +189,7 @@
     "total": 184
   },
   {
-    "candidates": 11364,
+    "candidates": 15,
     "fn": 0,
     "fp": 0,
     "insensitive": false,

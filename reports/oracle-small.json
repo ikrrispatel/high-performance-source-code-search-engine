@@ -45,7 +45,7 @@
     "total": 464
   },
   {
-    "candidates": 16,
+    "candidates": 17,
     "fn": 0,
     "fp": 0,
     "insensitive": false,
@@ -189,7 +189,7 @@
     "total": 184
   },
   {
-    "candidates": 944,
+    "candidates": 12,
     "fn": 0,
     "fp": 0,
     "insensitive": false,

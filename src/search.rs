@@ -42,7 +42,7 @@ type Found = Vec<(usize, Range<usize>)>;
 fn plan(seg: &Segment, e: &Expr, check: &Check) -> Result<Option<Vec<u32>>> {
     check()?;
     let needle = match e {
-        Expr::Literal(s, None) => s.as_bytes(),
+        Expr::Literal(s, None) | Expr::Symbol(s) => s.as_bytes(),
         Expr::Pattern(_, s) => s,
         Expr::Term(t) => {
             return Ok(Some(match seg.terms.get(t) {
@@ -82,6 +82,11 @@ fn plan(seg: &Segment, e: &Expr, check: &Check) -> Result<Option<Vec<u32>>> {
     lists.sort_unstable_by_key(|p| p.df);
     let mut out: Option<Vec<u32>> = None;
     for p in lists {
+        // Broad postings can cost more to decode than verifying the remaining files.
+        // Dropping a conjunct only enlarges the candidate set.
+        if out.as_ref().is_some_and(|v| p.df as usize > 16 * v.len()) {
+            break;
+        }
         check()?;
         let ids = decode(&p.bytes, false)?.0;
         let rest = match out {
