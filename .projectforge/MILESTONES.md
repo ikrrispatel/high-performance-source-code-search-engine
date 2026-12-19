@@ -4,8 +4,8 @@ Acceptance and target paths are fixed in the scope column. Each row depends on t
 
 | ID | Milestone | Applicable | Dependencies | Applicability rationale | Validation command/evidence | Commit | Status | Commit rationale |
 |---|---|---|---|---|---|---|---|---|
-| M01 | Reference audit | yes |  | references — 13 upstream revisions, licensing, literature and independent improvement matrix | test "$(grep -c '/tree/' references/REFERENCE_ANALYSIS.md)" = 13 && test -s references/LICENSE_REVIEW.md |  | validated |  |
-| M02 | Snapshot architecture and safety | yes | M01 | docs/design.md — review consistency, failure model, complexity and resource budgets | review consistency, failure model, complexity and resource budgets |  | planned |  |
+| M01 | Reference audit | yes |  | references — 13 upstream revisions, licensing, literature and independent improvement matrix | test "$(grep -c '/tree/' references/REFERENCE_ANALYSIS.md)" = 13 && test -s references/LICENSE_REVIEW.md passed, HEAD and linked author checked | `111edb8b6c91de05ab084b4679b140faa34c2f73` | verified |  |
+| M02 | Snapshot architecture and safety | yes | M01 | docs/design.md — review consistency, failure model, complexity and resource budgets | grep -q 'No complement' docs/design.md && grep -q 'rename' docs/design.md && grep -q 'budgets' docs/design.md |  | validated |  |
 | M03 | Licensed corpus and judgments | yes | M02 | experiments/corpus.py — acquire pinned scales, verify counts, checksums and independent relevance labels | acquire pinned scales, verify counts, checksums and independent relevance labels |  | planned |  |
 | M04 | Rooted traversal and fingerprints | yes | M03 | src/scan.rs — filter invalid, binary, ignored, oversized and unsafe inputs with deterministic stable IDs | filter invalid, binary, ignored, oversized and unsafe inputs with deterministic stable IDs |  | planned |  |
 | M05 | Sorted postings and compression | yes | M04 | src/posting.rs — set algebra, round trips, overflow and malformed streams | set algebra, round trips, overflow and malformed streams |  | planned |  |

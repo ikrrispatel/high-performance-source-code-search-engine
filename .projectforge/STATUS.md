@@ -27,3 +27,8 @@ Main branch. Follow the last checkpoint below, then the next planned row. Releas
 - M01 -> in_progress; evidence=none; commit=pending
 - M01 -> implemented; evidence=none; commit=pending
 - M01 -> validated; evidence=test "$(grep -c '/tree/' references/REFERENCE_ANALYSIS.md)" = 13 && test -s references/LICENSE_REVIEW.md; commit=pending
+- M01 -> committed; evidence=none; commit=111edb8b6c91de05ab084b4679b140faa34c2f73
+- M01 -> verified; evidence=test "$(grep -c '/tree/' references/REFERENCE_ANALYSIS.md)" = 13 && test -s references/LICENSE_REVIEW.md passed, HEAD and linked author checked; commit=111edb8b6c91de05ab084b4679b140faa34c2f73
+- M02 -> in_progress; evidence=none; commit=pending
+- M02 -> implemented; evidence=none; commit=pending
+- M02 -> validated; evidence=grep -q 'No complement' docs/design.md && grep -q 'rename' docs/design.md && grep -q 'budgets' docs/design.md; commit=pending
