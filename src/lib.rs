@@ -2,6 +2,7 @@
 pub mod index;
 pub mod posting;
 pub mod query;
+pub mod rank;
 pub mod scan;
 pub mod search;
 pub mod store;
