@@ -103,3 +103,9 @@ Main branch. Follow the last checkpoint below, then the next planned row. Releas
 - M15A -> in_progress; evidence=none; commit=pending
 - M15A -> implemented; evidence=none; commit=pending
 - M15A -> validated; evidence=cargo test --offline --locked -q --test safety && git check-ignore .siftline/CURRENT && cargo test --offline --locked -q --lib; commit=pending
+- M15A -> committed; evidence=none; commit=182b3df5f1862e1a06046c2db091fcde77206080
+- M15A -> verified; evidence=cargo test --offline --locked -q --test safety && git check-ignore .siftline/CURRENT && cargo test --offline --locked -q --lib passed, HEAD and linked author checked; commit=182b3df5f1862e1a06046c2db091fcde77206080
+- M16 -> in_progress; evidence=none; commit=pending
+- M16B -> planned; evidence=none; commit=pending
+- M16 -> implemented; evidence=none; commit=pending
+- M16 -> validated; evidence=python3 experiments/measure.py DATA reports/baseline.json, verify counts, samples, AST totals and single-file deltas; commit=pending
