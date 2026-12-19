@@ -23,3 +23,7 @@ Only six of the twelve small-corpus judgments concern languages with AST extract
 ## Remaining boundaries
 
 Single writer and serialized opens, trusted index ownership, best-effort extraction, full rescan during update, full rewrite during compaction, bounded cooperative cancellation and warm filesystem uncertainty are documented. No arbitrary source execution, unsafe Rust in the engine, external service or third-party source bundle is required. Dependency and history scans are separate from review. No known unresolved high or critical technical findings in this scope.
+
+## Supplemental security review
+
+The registry Rust rules flagged three experiment uses of std::env::args. No example used argv[0] as an authority, but missing arguments could panic. Required typed Clap paths now produce usage errors in all three examples. All three reject missing arguments with exit 2. Rebuilt release examples reproduced both oracle files byte for byte, both parse totals and the same fixed versus encoded matching counts. The rerun of 11 p/rust rules found no issues across 15 scanned files.

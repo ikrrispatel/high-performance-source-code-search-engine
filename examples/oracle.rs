@@ -19,10 +19,16 @@ fn visit(base: &Path, dir: &Path, docs: &mut Vec<(String, String)>) -> Result<()
     }
     Ok(())
 }
+use clap::Parser;
+#[derive(Parser)]
+struct Args {
+    source: std::path::PathBuf,
+    store: std::path::PathBuf,
+}
 fn main() -> Result<()> {
-    let args: Vec<_> = std::env::args().collect();
-    let root = Path::new(&args[1]);
-    let snap = Snapshot::load(Path::new(&args[2]))?;
+    let args = Args::parse();
+    let root = Path::new(&args.source);
+    let snap = Snapshot::load(Path::new(&args.store))?;
     let mut docs = vec![];
     visit(root, root, &mut docs)?;
     ensure!(docs.len() == snap.manifest.live.len());

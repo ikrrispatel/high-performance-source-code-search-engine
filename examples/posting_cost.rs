@@ -1,13 +1,18 @@
 //! Same intersection and literal verifier over a prepared single-segment store.
-use anyhow::{Context, Result, ensure};
+use anyhow::{Result, ensure};
+use clap::Parser;
 use siftline::{
     index::grams,
     posting::{decode, intersect},
     store::Snapshot,
 };
 use std::{hint::black_box, path::Path, time::Instant};
+#[derive(Parser)]
+struct Args {
+    store: std::path::PathBuf,
+}
 fn main() -> Result<()> {
-    let path = std::env::args().nth(1).context("store path required")?;
+    let path = Args::parse().store;
     let snap = Snapshot::load(Path::new(&path))?;
     ensure!(snap.segments.len() == 1 && snap.active[0].iter().all(|&x| x));
     let seg = &snap.segments[0];

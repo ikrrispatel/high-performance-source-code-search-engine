@@ -1,5 +1,6 @@
 //! Stage probes for a prepared local corpus.
 use anyhow::Result;
+use clap::Parser;
 use siftline::{
     posting::{List, decode},
     scan::scan,
@@ -7,10 +8,15 @@ use siftline::{
     syntax::extract,
 };
 use std::{hint::black_box, path::Path, time::Instant};
+#[derive(Parser)]
+struct Args {
+    source: std::path::PathBuf,
+    store: std::path::PathBuf,
+}
 fn main() -> Result<()> {
-    let args: Vec<_> = std::env::args().collect();
+    let args = Args::parse();
     let t = Instant::now();
-    let inv = scan(Path::new(&args[1]), &[])?;
+    let inv = scan(Path::new(&args.source), &[])?;
     let scan = t.elapsed().as_secs_f64();
     let mut symbols = 0;
     let mut bytes = 0;
@@ -24,7 +30,7 @@ fn main() -> Result<()> {
         bytes += s.text.len();
     }
     let parse = t.elapsed().as_secs_f64();
-    let snap = Snapshot::load(Path::new(&args[2]))?;
+    let snap = Snapshot::load(Path::new(&args.store))?;
     let mut rows = vec![];
     for list in snap.segments[0].grams.values() {
         let (ids, _) = decode(&list.bytes, false)?;

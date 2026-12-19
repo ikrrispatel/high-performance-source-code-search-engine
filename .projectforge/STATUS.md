@@ -140,3 +140,10 @@ M01–M16B completed on main. Additional M15A and M16B safety milestones were pl
 - M20 -> in_progress; evidence=none; commit=pending
 - M20 -> implemented; evidence=none; commit=pending
 - M20 -> validated; evidence=cargo test --release safety and oracle, both release oracle path sets unchanged, paired posting_cost, -O refusal, checksums, Ruff and tables; commit=pending
+- M20 -> committed; evidence=none; commit=cc954c3627f5733e2792c5be6e20bdfac17617aa
+- M20 -> verified; evidence=cargo test --release safety and oracle, both release oracle path sets unchanged, paired posting_cost, -O refusal, checksums, Ruff and tables passed, HEAD and linked author checked; commit=cc954c3627f5733e2792c5be6e20bdfac17617aa
+- M21 -> in_progress; evidence=none; commit=pending
+- M20A -> planned; evidence=none; commit=pending
+- M20A -> in_progress; evidence=none; commit=pending
+- M20A -> implemented; evidence=none; commit=pending
+- M20A -> validated; evidence=Clippy and format, all release probes on both scales, missing args rejected, 11 p/rust rules clean; commit=pending
