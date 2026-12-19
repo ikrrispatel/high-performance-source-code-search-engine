@@ -96,10 +96,7 @@ pub fn build(mut sources: Vec<Source>, threads: usize) -> Result<Segment> {
             pool.install(|| chunk.par_iter().map(features).collect::<Result<_>>())?;
         for f in batch {
             pairs += f.tf.len() + f.grams.len();
-            ensure!(
-                pairs <= 65_000_000 && term_rows.len() + gram_rows.len() <= 2_000_000,
-                "posting budget"
-            );
+            ensure!(pairs <= 65_000_000, "posting budget");
             let id = meta.len() as u32;
             meta.push((f.symbols, f.tf.values().sum()));
             for g in f.grams {
@@ -112,6 +109,10 @@ pub fn build(mut sources: Vec<Source>, threads: usize) -> Result<Segment> {
                     term_rows.insert(word.to_owned(), vec![(id, count)]);
                 }
             }
+            ensure!(
+                term_rows.len() + gram_rows.len() <= 2_000_000,
+                "dictionary budget"
+            );
         }
     }
     let docs = sources

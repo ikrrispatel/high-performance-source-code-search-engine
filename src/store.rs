@@ -33,13 +33,14 @@ use std::{
     io::{Read, Write},
     path::{Path, PathBuf},
 };
-const FORMAT: u32 = 1;
+const FORMAT: u32 = 2;
 const MAX_DISK: u64 = 2 << 30;
 #[derive(Serialize, Deserialize, Debug)]
 pub struct Manifest {
     pub version: u32,
     pub generation: u64,
     pub root: String,
+    pub exclude: Vec<String>,
     pub segments: Vec<String>,
     pub live: BTreeMap<String, usize>,
 }
@@ -50,6 +51,7 @@ impl Manifest {
             generation: 1,
             root,
             segments: vec![],
+            exclude: vec![],
             live: BTreeMap::new(),
         }
     }
@@ -143,6 +145,7 @@ impl Store {
                 dir.read_dir()?.next().is_none(),
                 "index directory must be empty"
             );
+            File::create_new(dir.join(".gitignore"))?.write_all(b"*\n")?;
             File::create_new(&marker)?;
         }
         Self::existing(dir)

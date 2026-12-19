@@ -82,6 +82,7 @@ pub fn refresh(
         None
     };
     let mut m = Manifest::new(root_key);
+    m.exclude = exclude.to_vec();
     let mut hashes = HashMap::new();
     if let Some(ref snap) = old {
         ensure!(snap.manifest.root == m.root, "root mismatch");
@@ -91,6 +92,11 @@ pub fn refresh(
             .checked_add(1)
             .context("generation limit")?;
         if !rebuild {
+            ensure!(
+                exclude.is_empty() || exclude == snap.manifest.exclude,
+                "change exclusions with an explicit rebuild"
+            );
+            m.exclude = snap.manifest.exclude.clone();
             m.segments = snap.manifest.segments.clone();
             for (i, seg) in snap.segments.iter().enumerate() {
                 for (d, &active) in seg.docs.iter().zip(&snap.active[i]) {
@@ -101,7 +107,7 @@ pub fn refresh(
             }
         }
     }
-    let inv = scan(root, exclude)?;
+    let inv = scan(root, &m.exclude)?;
     let mut delta = vec![];
     let paths: HashSet<_> = inv.files.iter().map(|s| s.path.as_str()).collect();
     let deleted = old.as_ref().map_or(0, |o| {
@@ -135,6 +141,16 @@ fn finish(
     skipped: usize,
 ) -> Result<Change> {
     let indexed = delta.len();
+    // Retire segments with no surviving paths before publishing the delta.
+    let mut remap = vec![None; m.segments.len()];
+    let mut live_keys = vec![];
+    for i in m.live.values_mut() {
+        *i = *remap[*i].get_or_insert_with(|| {
+            live_keys.push(m.segments[*i].clone());
+            live_keys.len() - 1
+        });
+    }
+    m.segments = live_keys;
     if !delta.is_empty() {
         ensure!(
             m.segments.len() < 64,
@@ -161,6 +177,7 @@ pub fn compact(dir: &Path, threads: usize) -> Result<Change> {
     let db = Store::existing(dir)?;
     let old = db.read()?;
     let mut m = Manifest::new(old.manifest.root);
+    m.exclude = old.manifest.exclude;
     m.generation = old
         .manifest
         .generation

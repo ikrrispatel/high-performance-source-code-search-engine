@@ -97,3 +97,9 @@ Main branch. Follow the last checkpoint below, then the next planned row. Releas
 - M15 -> in_progress; evidence=none; commit=pending
 - M15 -> implemented; evidence=none; commit=pending
 - M15 -> validated; evidence=cargo test --release --test oracle and release example oracle at both pinned scales, exact set and rg checks; commit=pending
+- M15 -> committed; evidence=none; commit=c44a296f9df9b360664bdd24f7da9344de30d8ea
+- M15 -> verified; evidence=cargo test --release --test oracle and release example oracle at both pinned scales, exact set and rg checks passed, HEAD and linked author checked; commit=c44a296f9df9b360664bdd24f7da9344de30d8ea
+- M15A -> planned; evidence=none; commit=pending
+- M15A -> in_progress; evidence=none; commit=pending
+- M15A -> implemented; evidence=none; commit=pending
+- M15A -> validated; evidence=cargo test --offline --locked -q --test safety && git check-ignore .siftline/CURRENT && cargo test --offline --locked -q --lib; commit=pending

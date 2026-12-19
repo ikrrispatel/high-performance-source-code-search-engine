@@ -116,9 +116,12 @@ fn expression(ts: &mut Vec<&str>, icase: bool, min: u8) -> Result<Expr> {
         }
         _ if !t.starts_with('"') && t.contains(':') => {
             let (k, v) = t.split_once(':').context("filter")?;
-            ensure!(!v.is_empty() && !v.contains(':'), "bad filter");
+            ensure!(
+                !v.is_empty() && (!v.contains(':') || matches!(k, "symbol" | "path")),
+                "bad filter"
+            );
             match k {
-                "term" => Expr::Term(v.into()),
+                "term" if crate::index::tokens(v).next() == Some(v) => Expr::Term(v.into()),
                 "repo" => Expr::Repo(v.into()),
                 "lang" => Expr::Lang(v.into()),
                 "symbol" => Expr::Symbol(v.into()),

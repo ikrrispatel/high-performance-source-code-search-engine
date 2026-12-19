@@ -5,3 +5,4 @@
 __pycache__/
 *.profraw
 .DS_Store
+.siftline/
