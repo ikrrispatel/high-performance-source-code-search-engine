@@ -1,0 +1,82 @@
+[
+  {
+    "url": "https://github.com/BurntSushi/ripgrep",
+    "commit": "3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f",
+    "license": "MIT OR Unlicense",
+    "language": "rs",
+    "sha256": "70bd737c2b305f2fcdf28c45811cb69189f5fd077f7d957fe0324eae7868ce66",
+    "outside_selection": 126,
+    "files": 105,
+    "lines": 58530,
+    "bytes": 1989897
+  },
+  {
+    "url": "https://github.com/rust-lang/regex",
+    "commit": "fde4946d4a3cb367338a21493ec91ec7106a12b4",
+    "license": "MIT OR Apache-2.0",
+    "language": "rs",
+    "sha256": "df0e8c8a92c377e188acd3ef8d4ee8768cdde0841d33fdb5b213ada6c3b9035c",
+    "outside_selection": 229,
+    "files": 227,
+    "lines": 162243,
+    "bytes": 5596550
+  },
+  {
+    "url": "https://github.com/google/googletest",
+    "commit": "784e0bed096412f1ce2e623283478ad0019411a8",
+    "license": "BSD-3-Clause",
+    "language": "cc h",
+    "sha256": "dfab4a246cda816b60070307bf887f07267e0dec2c15023c7845c1a3d032718d",
+    "outside_selection": 104,
+    "files": 157,
+    "lines": 88424,
+    "bytes": 3212198
+  },
+  {
+    "url": "https://github.com/vuejs/core",
+    "commit": "c4718f17f1b168317f326c916419ca26696ffced",
+    "license": "MIT",
+    "language": "ts",
+    "sha256": "df12c178d28f8074eb46bc1641b0abe0ebdd9f2a68b62807f4cd2d266c277dc2",
+    "outside_selection": 250,
+    "files": 455,
+    "lines": 165892,
+    "bytes": 4718359
+  },
+  {
+    "url": "https://github.com/junit-team/junit-framework",
+    "commit": "f94bf3e85855fba99f0651abe09d2e39285cbaac",
+    "license": "EPL-2.0",
+    "language": "java",
+    "sha256": "555850c7fd04f13dc947323e70c202ddd601543c30e619eb4bd5dbd4184b83eb",
+    "outside_selection": 659,
+    "files": 1820,
+    "lines": 232873,
+    "bytes": 8026686
+  },
+  {
+    "url": "https://github.com/python/cpython",
+    "commit": "d12b43d64556ac38dedfbebea2de99d73e624294",
+    "license": "PSF-2.0 and included notices",
+    "language": "py",
+    "sha256": "81532e61a674cec9e432d465f64acbe90bc96e58783d5eb859d19221b3459954",
+    "outside_selection": 3585,
+    "files": 2080,
+    "lines": 1104806,
+    "bytes": 41010702,
+    "oversize": 1,
+    "invalid": 3
+  },
+  {
+    "url": "https://github.com/golang/go",
+    "commit": "203c30e5a71d9c7be4c271af79364a1120c6c541",
+    "license": "BSD-3-Clause",
+    "language": "go",
+    "sha256": "8e97250ea8dfe54ba975d5b162c19ff3d54815544f4967733671f6da75e66e09",
+    "outside_selection": 10294,
+    "files": 6520,
+    "lines": 2305087,
+    "bytes": 68701892,
+    "oversize": 4
+  }
+]

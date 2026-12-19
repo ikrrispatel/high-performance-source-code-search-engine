@@ -1,0 +1,14 @@
+{
+  "SearcherBuilder": ["ripgrep/crates/searcher/src/searcher/mod.rs"],
+  "WalkBuilder": ["ripgrep/crates/ignore/src/walk.rs"],
+  "GlobSetBuilder": ["ripgrep/crates/globset/src/lib.rs"],
+  "RegexSetBuilder": ["regex/src/builders.rs"],
+  "HirKind": ["regex/regex-syntax/src/hir/mod.rs", "regex/regex-lite/src/hir/mod.rs"],
+  "LookMatcher": ["regex/regex-automata/src/util/look.rs"],
+  "ReactiveEffect": ["core/packages/reactivity/src/effect.ts"],
+  "createRenderer": ["core/packages/runtime-core/src/renderer.ts"],
+  "transformElement": ["core/packages/compiler-core/src/transforms/transformElement.ts"],
+  "TestPartResultArray": ["googletest/googletest/include/gtest/gtest-test-part.h", "googletest/googletest/src/gtest-test-part.cc"],
+  "TestEventListeners": ["googletest/googletest/include/gtest/gtest.h", "googletest/googletest/src/gtest.cc"],
+  "TestSuite": ["googletest/googletest/include/gtest/gtest.h", "googletest/googletest/src/gtest.cc"]
+}

@@ -32,3 +32,8 @@ Main branch. Follow the last checkpoint below, then the next planned row. Releas
 - M02 -> in_progress; evidence=none; commit=pending
 - M02 -> implemented; evidence=none; commit=pending
 - M02 -> validated; evidence=grep -q 'No complement' docs/design.md && grep -q 'rename' docs/design.md && grep -q 'budgets' docs/design.md; commit=pending
+- M02 -> committed; evidence=none; commit=0c550d27597eb5e2f5fe6e3c7bc39feb8ce36340
+- M02 -> verified; evidence=grep -q 'No complement' docs/design.md && grep -q 'rename' docs/design.md && grep -q 'budgets' docs/design.md passed, HEAD and linked author checked; commit=0c550d27597eb5e2f5fe6e3c7bc39feb8ce36340
+- M03 -> in_progress; evidence=none; commit=pending
+- M03 -> implemented; evidence=none; commit=pending
+- M03 -> validated; evidence=ruff check experiments and check_corpus.py on pinned corpus, both scales and 12 labels; commit=pending
