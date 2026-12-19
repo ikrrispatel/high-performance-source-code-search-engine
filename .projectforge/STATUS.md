@@ -82,3 +82,8 @@ Main branch. Follow the last checkpoint below, then the next planned row. Releas
 - M12 -> in_progress; evidence=none; commit=pending
 - M12 -> implemented; evidence=none; commit=pending
 - M12 -> validated; evidence=cargo test --offline --locked -q rank; commit=pending
+- M12 -> committed; evidence=none; commit=67c5f366418ee4f9fafde36e1e91b81fabf1a799
+- M12 -> verified; evidence=cargo test --offline --locked -q rank passed, HEAD and linked author checked; commit=67c5f366418ee4f9fafde36e1e91b81fabf1a799
+- M13 -> in_progress; evidence=none; commit=pending
+- M13 -> implemented; evidence=none; commit=pending
+- M13 -> validated; evidence=cargo test --offline --locked -q service; commit=pending
